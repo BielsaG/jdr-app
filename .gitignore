@@ -2,6 +2,9 @@
 # Besoins client, entretiens, échanges juridiques (ex. Studio Agate).
 # Jamais dans le dépôt public : voir confidentiel/README.md
 /confidentiel/
+
+# ── Code de l'application : dépôt public séparé (BielsaG/rolliste) ─────
+/rolliste/
 /CLAUDE.md
 
 # ── Secrets et environnement ────────────────────────────────────────────

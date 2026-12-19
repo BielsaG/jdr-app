@@ -1,6 +1,6 @@
 @startuml seq-03-creer-pj
 title Rolliste — Séquence : Créer un PJ (v0.1)
-!include ../cas-utilisation/_style.puml
+!include ../_style.puml
 skinparam sequenceMessageAlign left
 skinparam BoxPadding 8
 hide footbox

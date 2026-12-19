@@ -28,9 +28,9 @@ Statuts : ⬜ à faire · 🟨 en cours · ✅ preuve disponible.
 | - | - | - | - | - |
 | BC02.1 | Mettre en œuvre les environnements de déploiement et de test, avec suivi de la qualité et de la performance | docker-compose, environnement de test, Sentry, rapports de qualité | P1 | ⬜ |
 | BC02.2 | Configurer l'intégration continue | Workflows GitHub Actions (lint, typecheck, tests, frontières, scans) | P1 | ⬜ |
-| BC02.3 | Concevoir un prototype selon l'ergonomie et les supports ciblés, sécurité incluse | Wireframes et maquettes mobile (joueur) et web (MJ) : #42, #43 | P0 | ⬜ |
+| BC02.3 | Concevoir un prototype selon l'ergonomie et les supports ciblés, sécurité incluse | [Wireframes des écrans clés](../cadrage/03-specifications/wireframes/README.md) (joueur mobile, MJ web) ; maquettes interactives joueur terminées (captures à venir), dont responsive pliable, profil et RGPD (mot de passe, export, suppression du compte) ; maquettes MJ restantes : Mon compte, paramètres : #42, #43 | P0 | 🟨 |
 | BC02.4 | Développer un harnais de tests unitaires | Tests de `domain/`, `application/`, `dice-engine`, `rules-dragons` et rapport de couverture | P2 | ⬜ |
-| BC02.5 | Développer le logiciel (évolutivité, sécurité, accessibilité, spécifications) | Code des modules, mesures OWASP, audit RGAA | P2 | ⬜ |
+| BC02.5 | Développer le logiciel (évolutivité, sécurité, accessibilité, spécifications) | Code des modules, mesures OWASP, audit RGAA ; accessibilité déjà appliquée dans les maquettes interactives (combat MJ : actions épuisées signalées en texte et pas seulement par la couleur, boutons inactifs restant accessibles au clavier, annonces aux lecteurs d'écran — WCAG 1.4.1, 1.4.3, 4.1.2) | P2 | 🟨 |
 | BC02.6 | Déployer en continu et progressivement, en vérifiant auprès des utilisateurs | Pipeline de déploiement continu, déploiement progressif (bêta-testeurs), retours | P2–P3 | ⬜ |
 | BC02.7 | Élaborer le cahier de recettes | Cahier de recettes (scénarios, résultats attendus et obtenus) | P3 | ⬜ |
 | BC02.8 | Élaborer un plan de correction des bogues | Plan de correction priorisé | P3 | ⬜ |
@@ -42,7 +42,7 @@ Statuts : ⬜ à faire · 🟨 en cours · ✅ preuve disponible.
 | - | - | - | - | - |
 | BC03.1 | Planifier l'exécution (méthode, ordonnancement, ressources) | Choix de méthode : [méthode v1](../agile/methode.md), Scrum + Kanban, validée par la PO le 26/11/2026 ; planning, roadmap, affectation | P0 | 🟨 |
 | BC03.2 | Piloter l'avancement avec des indicateurs | [GitHub Projects « Rolliste »](https://github.com/users/BielsaG/projects/3) (vue Board validée le 26/11/2026), burndown, vélocité, tableau de bord | Continu | 🟨 |
-| BC03.3 | Arbitrer à partir de l'analyse des écarts | Cas d'arbitrage documenté avec logigramme ; [arbitrage n°1](../agile/sprints/sprint-00-1.md) (écart de périmètre, sprint SP-00.1), [arbitrage n°2](../agile/sprints/sprint-00-1.md) (simplification du backlog) | Continu | 🟨 |
+| BC03.3 | Arbitrer à partir de l'analyse des écarts | Cas d'arbitrage documenté avec logigramme ; [arbitrage n°1](../agile/sprints/sprint-00-1.md) (écart de périmètre, sprint SP-00.1), [arbitrage n°2](../agile/sprints/sprint-00-1.md) (simplification du backlog), [arbitrage n°3](../agile/sprints/sprint-00-1.md) (combat hors de la fiche), [arbitrage n°4](../agile/sprints/sprint-00-1.md) (périmètre des wireframes) | Continu | 🟨 |
 | BC03.4 | Piloter l'équipe (handicap, multiculturel, management, communication) | Matrice d'affectation, styles managériaux, plan de communication | Continu | 🟨 |
 | BC03.5 | Évaluer les besoins en compétences (recrutement, formation) | Grille de compétences, plan de développement, fiche de poste | P0 → continu | 🟨 |
 | BC03.6 | Rendre compte au client | Comptes rendus, points de validation, indicateurs de satisfaction | Continu | ⬜ |

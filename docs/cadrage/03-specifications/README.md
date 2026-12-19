@@ -5,8 +5,9 @@
 | User stories | [userStories.md](userStories.md) | #13 |
 | Diagrammes de cas d'utilisation | [cas-utilisation/](cas-utilisation/) | #14 |
 | Diagrammes de séquence (MVP) | [sequences/](sequences/) | — |
-| Modèle conceptuel de données (MCD, Mocodo) : référence détaillée | [MCD/](MCD/) | #20 |
-| Diagramme de classes : entités principales (attributs, méthodes) | [classes/](classes/) | #20 |
+| Modèle conceptuel de données (MCD, Mocodo) : référence détaillée | à refaire (ancien : [archives](../../archives/cadrage-initial-2026-11/03-specifications/MCD/)) | #20 |
+| Diagramme de classes : entités principales (attributs, méthodes) | à refaire (ancien : [archives](../../archives/cadrage-initial-2026-11/03-specifications/classes/)) | #20 |
+| Wireframes : écrans clés et description des écrans annexes | [wireframes/](wireframes/) | #43 |
 | Descriptions textuelles des cas d'utilisation clés | `cas-utilisation/descriptions.md` (à venir) | #29 |
 | Diagramme d'activité « jet → verdict » | à venir | #30 |
 | Diagramme de fonctionnalités | à venir | #15 |
@@ -33,18 +34,23 @@ Un diagramme par cas d'utilisation de la tranche verticale (cahier des charges �
 vie génériques : application (mobile ou web), backend en trois couches (contrôleur, service,
 repository), base de données. Le temps réel n'apparaît que dans le jet → verdict.
 
+**14/12/2026 — refonte de l'architecture** : seq-01 à 04 et seq-10, le modèle de classes et le MCD
+sont archivés dans [docs/archives/cadrage-initial-2026-11/](../../archives/cadrage-initial-2026-11/README.md) et seront refaits
+(authentification OIDC, système de jeu enfichable, surcharge limitée à la partie). Les séquences
+05 à 09 restent à jour.
+
 | Diagramme | Cas d'utilisation |
 | - | - |
-| [seq-01-inscription](sequences/seq-01-inscription.puml) | S'inscrire (uc-01) |
-| [seq-02-connexion](sequences/seq-02-connexion.puml) | Se connecter (uc-01) |
-| [seq-03-creer-pj](sequences/seq-03-creer-pj.puml) | Créer un PJ avec calcul automatique (uc-02) |
-| [seq-04-creer-partie](sequences/seq-04-creer-partie.puml) | Créer une partie (uc-02) |
+| seq-01-inscription — à refaire ([ancienne version](../../archives/cadrage-initial-2026-11/03-specifications/sequences/seq-01-inscription.puml)) | S'inscrire (uc-01) |
+| seq-02-connexion — à refaire ([ancienne version](../../archives/cadrage-initial-2026-11/03-specifications/sequences/seq-02-connexion.puml)) | Se connecter (uc-01) |
+| seq-03-creer-pj — à refaire ([ancienne version](../../archives/cadrage-initial-2026-11/03-specifications/sequences/seq-03-creer-pj.puml)) | Créer un PJ avec calcul automatique (uc-02) |
+| seq-04-creer-partie — à refaire ([ancienne version](../../archives/cadrage-initial-2026-11/03-specifications/sequences/seq-04-creer-partie.puml)) | Créer une partie (uc-02) |
 | [seq-05-generer-code](sequences/seq-05-generer-code.puml) | Générer un code d'invitation (uc-02) |
 | [seq-06-rejoindre-partie-code](sequences/seq-06-rejoindre-partie-code.puml) | Rejoindre une partie par code (uc-02) |
 | [seq-07-ouvrir-seance](sequences/seq-07-ouvrir-seance.puml) | Ouvrir une séance (uc-02) |
 | [seq-08-rejoindre-seance](sequences/seq-08-rejoindre-seance.puml) | Rejoindre la séance en cours (uc-02) |
 | [seq-09-jet-verdict](sequences/seq-09-jet-verdict.puml) | Lancer un jet et rendre un verdict (uc-03) |
-| [seq-10-surcharger-valeur](sequences/seq-10-surcharger-valeur.puml) | Surcharger une valeur de la fiche d'un PJ (uc-03) |
+| seq-10-surcharger-valeur — à refaire ([ancienne version](../../archives/cadrage-initial-2026-11/03-specifications/sequences/seq-10-surcharger-valeur.puml)) | Surcharger une valeur de la fiche d'un PJ (uc-03) |
 
 ## Revue de l'ébauche v0.1 (2026-11-20)
 
