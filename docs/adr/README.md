@@ -24,7 +24,7 @@ abandonnées ; de nouvelles ADR les remplaceront. Voir
 | [0011](0011-validation-zod.md) | Validation des données : Zod | **Acceptée** | 2026-12-19 |
 | [0012](0012-fournisseur-identite-keycloak.md) | Fournisseur d'identité : Keycloak | **Acceptée** | 2026-12-19 |
 | [0013](0013-acces-donnees-kysely.md) | Accès aux données : Kysely | **Acceptée** | 2026-12-21 |
-| [0014](0014-validation-des-jetons.md) | Validation des jetons : @nestjs/authentication | Proposée | 2026-12-21 |
+| [0014](0014-validation-des-jetons.md) | Validation des jetons : @nestjs/authentication | **Acceptée** | 2026-12-21 |
 
 ## Modèle
 

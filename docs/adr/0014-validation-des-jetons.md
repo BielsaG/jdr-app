@@ -1,6 +1,6 @@
 # 0014 — Validation des jetons : @nestjs/authentication
 
-- **Statut** : Proposée
+- **Statut** : Acceptée (décision de la PO le 2026-12-21)
 - **Date** : 2026-12-21
 - **Décideurs** : Gaiane (PO), Karim (Tech Lead), Jonas (full-stack)
 - **Issues** : BielsaG/rolliste#10 (RL-010), #42 (RL-042)
