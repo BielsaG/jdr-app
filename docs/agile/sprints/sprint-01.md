@@ -28,7 +28,8 @@ une version.*
 | | **Engagement initial** | | **24** |
 | RL-023 | Analyse de la qualité du code (SonarQube Cloud) — ajouté le 17/12 | Karim | 3 |
 | RL-028 | Anomalie : fermeture automatique des tickets — ajoutée le 18/12 | Karim | 1 |
-| | **Total réalisé** | | **28** |
+| RL-035 | Anomalie : Sonar bloque la fusion du sprint dans `main` — ajoutée le 19/12 | Karim | 2 |
+| | **Total réalisé** | | **30** |
 
 **Risque identifié** : sprint très chargé en outillage (CI/CD), domaine que la PO découvre. Parade :
 chaque outil est expliqué et vérifié par la PO avant le commit.
@@ -40,7 +41,7 @@ chaque outil est expliqué et vérifié par la PO avant le commit.
 | 16/12/2026 | RL-001 monorepo Nx (TypeScript strict, ESLint, Prettier) ; RL-002 PostgreSQL 18 et Keycloak dans Docker ; RL-003 realm Keycloak (mot de passe conforme à la CNIL, pseudo sans prénom ni nom) | Intégration continue | Script d'initialisation de base refusé par la PO : base dédiée à Keycloak à la place |
 | 17/12/2026 | RL-004 CI (secrets, qualité, build, tests). Demande de la PO : barrières de qualité bloquantes → RL-023 (Sonar) ajouté au sprint, RL-024 (Lighthouse) au backlog | Sonar et règles du dépôt | — |
 | 18/12/2026 | RL-023 Sonar (barrière en échec, puis verte une fois les actions GitHub figées) ; règles de protection : fusion bloquée tant que la CI est rouge ; RL-005 modèles d'issue et de PR | Gestion des versions | Ticket non fermé à la fusion → anomalie RL-028, corrigée le jour même |
-| 19/12/2026 | RL-006 release-please ; RL-007 API (`/health`, OpenAPI en français) ; RL-008 application Expo validée sur téléphone ; RL-009 site MJ. **Objectif atteint** | Fusion dans `main`, version 0.1.0 | Téléphone non relié au Wi-Fi lors du premier essai Expo |
+| 19/12/2026 | RL-006 release-please ; RL-007 API (`/health`, OpenAPI en français) ; RL-008 application Expo validée sur téléphone ; RL-009 site MJ ; RL-035 (CI sécurisée, Sonar limité aux PR et à `main`) ; fusion dans `main` et **version 0.1.0 publiée**. **Objectif atteint** | — | Téléphone non relié au Wi-Fi lors du premier essai Expo ; Sonar refuse la fusion du sprint (note de sécurité C sur la CI) → anomalie RL-035 |
 
 ### Arbitrage n°1 — Contrôle du titre des PR retiré (19/12/2026)
 
@@ -61,11 +62,19 @@ Le générateur Nx installe au mieux Expo SDK 56, alors qu'Expo Go ne lance que 
 (SDK 58). L'application joueur est générée avec `create-expo-app` et se lance directement avec
 Expo ; Nx garde les tests, le lint et la CI.
 
+### Arbitrage n°4 — Exception unique sur la PR de version (19/12/2026)
+
+Le fichier `.prettierignore` (CHANGELOG et manifeste de release-please) a été ajouté directement
+dans la PR de version 0.1.0, sans ticket, et le CHANGELOG a été nettoyé à la main (RL-001 en
+double, « init commit »). Désormais, toute modification passe par un ticket et la branche de
+sprint. Reste à régler : le commit de fusion du sprint réapparaîtra dans chaque CHANGELOG.
+
 ## Revue (19/12/2026)
 
 **Démonstration** : l'API répond sur `/health` et présente sa documentation OpenAPI en français ;
 l'application joueur s'ouvre sur un téléphone Android (Expo Go) ; le site MJ s'ouvre dans le
-navigateur ; une PR dont un contrôle échoue ne peut pas être fusionnée.
+navigateur ; une PR dont un contrôle échoue ne peut pas être fusionnée ; la version 0.1.0 est publiée avec son
+CHANGELOG en français.
 
 **Points à faire valider par la cliente** (règles proposées le 14/12/2026) :
 
@@ -89,7 +98,7 @@ commencer le code de SP-02.
 
 ---
 
-*Summary for Jonas (EN): Sprint SP-01 goal "the foundation is ready" is met: 28 points delivered
-(24 committed, plus SonarQube and one bug fix). The API, the Expo player app and the GM web app run
+*Summary for Jonas (EN): Sprint SP-01 goal "the foundation is ready" is met: 30 points delivered
+(24 committed, plus SonarQube and two bug fixes). Version 0.1.0 released. The API, the Expo player app and the GM web app run
 locally; every PR is blocked until CI and the Sonar quality gate pass. Retrospective action for
 SP-02: write the overdue ADRs before coding. Keep testing on a real phone early.*

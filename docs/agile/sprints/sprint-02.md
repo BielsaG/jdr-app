@@ -31,6 +31,8 @@ besoin, avant d'écrire le code. Ce travail n'est pas estimé en points.
 | RL-016 | Déconnexion joueur | Jonas | 1 |
 | | **Engagement** | | **12** |
 | RL-018 | Renouvellement de session joueur (best effort) | Jonas | 2 |
+| RL-038 | Rangement du fichier Docker Compose — ajouté le 21/12 | Karim | 1 |
+| RL-042 | Profil local du joueur et tag — découpé de RL-010 le 21/12 | Jonas | 3 |
 
 ### Arbitrage n°1 — Côté joueur d'abord, côté MJ en SP-03 (19/12/2026)
 
@@ -43,8 +45,24 @@ besoin, avant d'écrire le code. Ce travail n'est pas estimé en points.
   a été écarté : il ne se vérifie pas en revue.
 - **Conséquence** : 12 points engagés contre 30 réalisés en SP-01 ; la marge absorbe les ADR.
 
+### Arbitrage n°2 — RL-010 découpé (21/12/2026)
+
+- **Contexte** : RL-010 (3 points) cumulait la validation des jetons, une ADR sur la bibliothèque,
+  le premier module métier, la première migration, le premier repository Kysely et le tag.
+- **Décision** (PO) : RL-010 garde le jeton, `GET /me` et la protection des routes (Karim). Le
+  profil local et le tag passent dans RL-042 (3 points, Jonas). Le tag suit le modèle du BattleTag
+  de Blizzard : tiré au hasard, nouveau tag quand le pseudo change.
+- **Conséquence** : engagement porté de 12 à 15 points.
+
 **En cas de retard** : RL-018 est abandonné en premier ; les cinq tickets engagés forment
 l'objectif et ne sont pas négociables.
+
+## Notes pour la rétrospective
+
+- **À améliorer plus tard** (21/12/2026) : les tickets se citent désormais par un lien
+  `[RL-001](…)` au lieu de `#1 (RL-001)`, et les 22 tickets existants ont été convertis. L'exemple du
+  champ « Pré-requis » des modèles d'issue montre encore l'ancienne forme : correction reportée,
+  à condition de rester rigoureux sur les nouveaux tickets.
 
 *Summary for Jonas: SP-02 goal is automated quality and accessibility checks (Lighthouse), and
 player sign-up, login and logout on the phone. GM side moves to SP-03. Overdue ADRs come first.*
