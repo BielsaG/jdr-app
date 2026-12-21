@@ -51,7 +51,18 @@ obligatoires passent (règles du dépôt GitHub) :
   - SonarQube Cloud ignore la couverture et la duplication tant qu'une PR ajoute moins de 20 lignes.
 - **Faux positif** : il bloque la fusion. On corrige le code, ou Karim marque l'alerte dans
   SonarQube Cloud avec une justification écrite. Un seuil ne baisse jamais sans nouvelle ADR.
-- Les rapports Lighthouse sont gardés en artefacts de la CI.
+- **Rapports Lighthouse** (complément du 2026-12-21) :
+  - ils sont gardés en artefacts de la CI ;
+  - ils sont aussi publiés sur le stockage public temporaire de Lighthouse CI : c'est gratuit, le
+    rapport est lisible par toute personne qui a le lien, et il est effacé après 7 jours. Ce n'est
+    pas un problème : seules les pages construites à partir du code public y sont envoyées, avec des
+    données factices ;
+  - un contrôle `lhci` s'affiche sur la PR, avec le lien vers le rapport (application GitHub
+    « Lighthouse CI ») ; son jeton est un secret du dépôt ;
+  - un tableau des scores par page s'affiche dans le résumé de l'exécution de la CI.
+
+  Le serveur Lighthouse CI (historique, comparaison entre versions) sera étudié avec l'ADR
+  d'hébergement, car il doit être hébergé.
 
 ## Sources
 
@@ -59,6 +70,10 @@ obligatoires passent (règles du dépôt GitHub) :
   <https://docs.sonarsource.com/sonarqube-cloud/standards/managing-quality-gates/introduction-to-quality-gates>
 - Lighthouse CI, configuration des seuils (`assert`, `minScore`) :
   <https://googlechrome.github.io/lighthouse-ci/docs/configuration.html>
+- Lighthouse CI, premiers pas (stockage public temporaire, contrôles GitHub) :
+  <https://github.com/GoogleChrome/lighthouse-ci/blob/main/docs/getting-started.md>
+- Action GitHub Lighthouse CI (stockage public effacé après 7 jours) :
+  <https://github.com/treosh/lighthouse-ci-action>
 - Calcul du score d'accessibilité Lighthouse (basé sur axe-core) :
   <https://developer.chrome.com/docs/lighthouse/accessibility/scoring>
 - Limites d'un score de 100 (Lighthouse 11) : <https://developer.chrome.com/blog/lighthouse-11-0>

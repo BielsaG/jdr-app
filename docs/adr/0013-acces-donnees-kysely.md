@@ -46,14 +46,19 @@
 ## Conséquences
 
 - Les tests d'intégration des repositories tournent sur PostgreSQL avec Testcontainers.
-- La convention de nommage des colonnes (`snake_case` en base, `camelCase` en TypeScript avec le
-  greffon `CamelCasePlugin` ou non) sera fixée par le premier repository (RL-010).
+- **Nommage** (complément du 2026-12-21, RL-042) : `snake_case` en base, `camelCase` en
+  TypeScript, avec le greffon `CamelCasePlugin` de Kysely et l'option
+  `maintainNestedObjectKeys: true`, pour que les clés des objets JSON (fiches en JSONB) ne soient
+  pas converties. Les migrations (`Kysely<unknown>`, sans greffon) et le gabarit `sql` écrivent les
+  noms en `snake_case`.
 - Les règles apprises en formation s'appliquent en revue : `trx` et jamais `db` dans une
   transaction ; `numUpdatedRows` comparé à `0n` ; aucune jointure entre modules.
 - Coût : aucun.
 
 ## Sources
 
+- Kysely, options du greffon `CamelCasePlugin` :
+  <https://kysely-org.github.io/kysely-apidoc/interfaces/CamelCasePluginOptions.html>
 - Kysely, démarrage : <https://kysely.dev/docs/getting-started>
 - Kysely, migrations : <https://kysely.dev/docs/migrations>
 - Kysely, types de données : <https://kysely.dev/docs/recipes/data-types>
