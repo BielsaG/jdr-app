@@ -1,6 +1,6 @@
 # 0005 — Authentification maison (module identity)
 
-- **Statut** : Abandonnée le 2026-12-14 (refonte de l'architecture, voir [archives](../archives/cadrage-initial-2026-11/README.md)) ; nouvelle ADR à rédiger
+- **Statut** : Abandonnée le 2026-12-14 (refonte de l'architecture, voir [archives](../archives/cadrage-initial-2026-11/README.md)) ; remplacée par [0012](0012-fournisseur-identite-keycloak.md)
 - **Date** : 2026-11-26
 - **Décideurs** : Karim (Tech Lead), Gaiane (PO)
 - **Issue** : #17

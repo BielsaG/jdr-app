@@ -1,6 +1,6 @@
 # 0003 — ORM : Prisma
 
-- **Statut** : Proposée (en attente de la décision de la PO)
+- **Statut** : Remplacée par [0013](0013-acces-donnees-kysely.md) (2026-12-21)
 - **Date** : 2026-11-26
 - **Décideurs** : Karim (Tech Lead), Jonas (Dev Back)
 - **Issue** : #17
