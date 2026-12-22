@@ -22,8 +22,8 @@ Les SVG s'adaptent au **thème sombre** du système (`prefers-color-scheme`).
 | Texte courant et chiffres des applications | **Atkinson Hyperlegible**, Regular (400) et Bold (700) : conçue pour la lisibilité (RGAA) | SIL Open Font License 1.1 |
 
 Dans le logo, les lettres sont **vectorisées** : la police n'a pas besoin d'être installée pour
-l'afficher. Dans les applications, elle sera chargée via `@expo-google-fonts/cinzel-decorative`
-(mobile) et `next/font/google` (web).
+l'afficher. Dans l'application mobile, elle sera chargée via `@expo-google-fonts/cinzel-decorative`.
+Le mode de chargement côté web (React, Vite) reste à choisir.
 
 ## Direction artistique : « Grimoire nocturne »
 
@@ -59,8 +59,10 @@ information n'est jamais portée par la couleur seule : toujours une icône ou u
 
 ### Formes et ornements
 
-- **Coins arrondis : 6 px** partout (cartes, boutons, tuiles, badges). Seuls les avatars sont ronds.
+- **Coins arrondis : 6 px** pour les cartes, tuiles et badges. Seuls les avatars sont ronds.
   Valeur paire, pour un rendu net sur les écrans à densité 1,5× et 3× (5 px donnerait des demi-pixels).
+- **Boutons principaux en forme de lame** (extrémités en pointe), **sans aucun arrondi** : jamais de
+  forme de pilule (décision de la PO du 12/12/2026, confirmée le 22/12/2026).
 - Filets dorés fins (1 px, opacité 50 %) avec un petit losange au centre pour séparer les sections.
 - d20 du logo en filigrane (opacité ~6 %) et léger dégradé violet dans l'en-tête de fiche.
 - Ombres très douces ; aucune texture (parchemin, bois) : plus élégant et plus léger (écoconception).
