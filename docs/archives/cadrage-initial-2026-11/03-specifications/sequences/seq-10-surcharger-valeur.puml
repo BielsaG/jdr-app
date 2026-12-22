@@ -1,6 +1,6 @@
 @startuml seq-10-surcharger-valeur
 title Rolliste — Séquence : Surcharger une valeur de la fiche d'un PJ (v0.1)
-!include ../cas-utilisation/_style.puml
+!include ../_style.puml
 skinparam sequenceMessageAlign left
 skinparam BoxPadding 8
 hide footbox

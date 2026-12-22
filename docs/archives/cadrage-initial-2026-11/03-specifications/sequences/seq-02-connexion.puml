@@ -1,6 +1,6 @@
 @startuml seq-02-connexion
 title Rolliste — Séquence : Se connecter (v0.1)
-!include ../cas-utilisation/_style.puml
+!include ../_style.puml
 skinparam sequenceMessageAlign left
 skinparam BoxPadding 8
 hide footbox

@@ -81,9 +81,9 @@ le rendu SVG est versionné à côté.
 
 ### Étape 2 — Analyser le contexte
 
-- [x] `02-analyse/swot.md` : forces, faiblesses, opportunités, menaces, **impact environnemental**
+- [ ] `02-analyse/swot.md` (**à mettre à jour** après la refonte du 14/12, dépendances) : forces, faiblesses, opportunités, menaces, **impact environnemental**
   (RGESN) et **dépendances** (hébergeurs gratuits, Expo, Studio Agate).
-- [x] `02-analyse/faisabilite.md` : faisabilité technique, humaine (capacité réelle), financière
+- [ ] `02-analyse/faisabilite.md` (**à refaire** après la refonte du 14/12) : faisabilité technique, humaine (capacité réelle), financière
   (0 €) et juridique (droits). Conclusion : go, no go, ou go sous conditions.
 - [ ] `02-analyse/risques.md` : matrice probabilité × impact, avec pour chaque risque un indicateur de
   contrôle, un seuil d'alerte et une parade. Exemples : refus de Studio Agate, fin d'une offre
@@ -103,12 +103,16 @@ le rendu SVG est versionné à côté.
 
 ### Étape 4 — Concevoir
 
-- [ ] `docs/adr/0001-monolithe-modulaire.md`, `0002-front-expo-nextjs.md`, `0003-orm-prisma.md`,
-  `0004-hebergement-gratuit.md`, `0005-authentification-maison.md`.
-- [ ] `docs/architecture/` : C4 contexte et conteneurs, composants du module `table`, séquence
+- [ ] Étude comparative d'architecture (BC01.7), puis nouvelles ADR après la refonte du 14/12
+  (0001, 0002, 0004 et 0005 abandonnées, voir [archives](../archives/cadrage-initial-2026-11/README.md)) :
+  contextes métier, front découpé par appareil (Expo + React web), authentification OIDC, port
+  `GameSystem` et contenu décrit en données, event sourcing du contexte Play, projection par
+  destinataire, hébergement. L'ADR 0003 (Prisma) est à revoir.
+- [ ] Refaire le modèle de classes, le MCD et les séquences 01 à 04 et 10 (archivés le 14/12).
+- [ ] `docs/architecture/` : C4 contexte et conteneurs, composants du contexte Play, séquence
   « jet → verdict », modèle de données par schéma.
 - [ ] Diagrammes d'états : session, adhésion, jet, combat (#31).
-- [ ] Séquences complémentaires : rejoindre avec un code, authentification avec refresh token (#32).
+- [ ] Séquences complémentaires : rejoindre avec un code, authentification OIDC (code + PKCE) (#32).
 - [ ] Diagramme de déploiement UML (#33) et diagramme de paquetages du monorepo (#34).
 - [ ] `docs/architecture/securite.md` : menaces (STRIDE simplifié) et mesures OWASP correspondantes.
 - [ ] `docs/architecture/ecoconception.md` : mesures retenues (référentiel RGESN).

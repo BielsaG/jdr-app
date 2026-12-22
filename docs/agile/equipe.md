@@ -1,7 +1,9 @@
 # Équipe projet Rolliste (fictive)
 
-> **Statut : v3, validée le 2026-11-20.** Livrable de l'étape 0 du cadrage. Compétences visées :
-> BC03.1, BC03.4, BC03.5 (et BC01.9 via les coûts journaliers).
+> **Statut : v4, 2026-12-15.** Équipe de **réalisation** resserrée à 5 personnes à la sortie du
+> cadrage (voir §9). La v3 (équipe de cadrage à 9 personnes) est archivée dans
+> [docs/archives/cadrage-initial-2026-11/agile/equipe-v3.md](../archives/cadrage-initial-2026-11/agile/equipe-v3.md).
+> Compétences visées : BC03.1, BC03.4, BC03.5 (et BC01.9 via les coûts journaliers).
 > Tous les personas sont **fictifs**, à l'exception de Gaiane Bielsa. Toute ressemblance avec des
 > personnes réelles serait fortuite.
 
@@ -10,101 +12,106 @@
 | Élément | Choix |
 | - | - |
 | Structure | **Forge & Pixel** (fictive), agence de développement, Lyon |
-| Équipe | **Autonome et pluridisciplinaire** : toutes les compétences nécessaires (produit, design, développement, qualité, exploitation) sont dans l'équipe. Aucune dépendance à un pôle externe |
+| Équipe | **Autonome et pluridisciplinaire**, 5 personnes : produit, développement (back, web, mobile), qualité et exploitation sont couverts dans l'équipe, au prix de **doubles casquettes** (§2) |
 | Commanditaire | Persona fictif externe : **Marion Leclerc**, présidente de l'association fictive *La Guilde du Dé* (Lyon). Gaiane joue ce rôle pendant les échanges client, mais il reste distinct de celui de PO (voir §7) |
-| Méthode | Scrum, avec un tableau Kanban pour visualiser le flux (détail dans `methode.md`) |
-| Langue de travail | Français avec la cliente et dans la documentation ; **anglais** pour les commits, les issues, les PR et les rituels avec Jonas (voir §5) |
+| Méthode | Scrum, avec un tableau Kanban pour visualiser le flux (détail dans [methode.md](methode.md)) |
+| Langue de travail | **Français** partout (documentation, issues, PR, commits) ; **anglais** pour les rituels oraux avec Jonas (voir §5) |
 
-## 2. Composition (9 personnes, toutes à 100 % sauf l'alternant)
+## 2. Composition (5 personnes)
 
-| Persona | Rôle | Profil | Lieu | Alloc. | Coût jour. fictif |
-| - | - | - | - | - | - |
-| **Gaiane Bielsa** (réelle) | **Product Owner et cheffe de projet** | Vision produit, backlog, relation client, pilotage (planning, budget, staffing, montée en compétences) | Lyon | 100 % | 600 € |
-| **Thomas Nguyen** | Scrum Master | Facilitation des rituels, levée des obstacles, amélioration continue | Lyon | 100 % | 550 € |
-| **Karim Benali** | Tech Lead / Architecte, Dev Back senior | NestJS, PostgreSQL, 10 ans d'expérience. Garant de l'architecture, *owner* des modules `identity` et `character` | Lyon | 100 % | 650 € |
-| **Jonas Weber** | Dev Back confirmé | Node.js et temps réel, 5 ans d'expérience. Germanophone, anglais courant ; **lit le français (B1), ne le parle pas**. *Owner* des modules `table` et `realtime` | **Berlin (télétravail)** | 100 % | 550 € |
-| **Sarah Lefèvre** | Dev Front Web (Next.js) | 5 ans d'expérience, **référente accessibilité**. Malentendante appareillée (RQTH) | Lyon | 100 % | 500 € |
-| **Hugo Petit** | Dev Mobile (Expo), **alternant** | 2ᵉ année de master, bases en React, découvre React Native | Lyon | 60 % (rythme d'alternance) | 250 € |
-| **Amara Diallo** | UX/UI Designer | Prototypes, design system, tests utilisateurs | Lyon | 100 % | 500 € |
-| **Paul Martin** | QA et support N1 | Cahiers de recette, Playwright ; premier contact des bêta-testeurs | Lyon | 100 % | 450 € |
-| **Yuki Tanaka** | DevOps / SRE | CI/CD, Docker, supervision, gestion des mises à jour | Lyon | 100 % | 600 € |
+| Persona | Rôle | Doubles casquettes | Profil | Lieu | Alloc. | Coût jour. fictif |
+| - | - | - | - | - | - | - |
+| **Gaiane Bielsa** (réelle) | **Product Owner et cheffe de projet** | — | Vision produit, backlog, relation client, pilotage (planning, budget, staffing, compétences). Maquettes et wireframes réalisés pendant le cadrage | Lyon | 100 % | 600 € |
+| **Karim Benali** | Tech Lead / Architecte, Dev Back senior | **DevOps** (CI/CD, Docker, environnements) | NestJS, PostgreSQL, 10 ans d'expérience. Garant de l'architecture et des ADR | Lyon | 100 % | 650 € |
+| **Jonas Weber** | Dev full-stack confirmé | **Mobile** (Expo) | Node.js et temps réel, 5 ans d'expérience. Germanophone, anglais courant ; **lit le français (B1), ne le parle pas**. Télétravail depuis Berlin | Berlin | 100 % | 550 € |
+| **Sarah Lefèvre** | Dev Front Web (React) | **UI et design system** | 5 ans d'expérience, **référente accessibilité**. Malentendante appareillée (RQTH) | Lyon | 100 % | 500 € |
+| **Paul Martin** | QA et support N1 | **Facilitateur Scrum** (Scrum Master à temps partiel) | Scénarios BDD, Playwright, cahier de recettes ; premier contact des bêta-testeurs | Lyon | 100 % | 450 € |
 
 Taille conforme au Scrum Guide (10 personnes au plus). Le support suit le principe « *you build
 it, you run it* » : Paul assure le N1 et les développeurs assurent le N2 par rotation
 hebdomadaire (BC04.7).
 
+**Capacité théorique d'un sprint** (2 semaines, 10 jours) : trois développeurs, dont Karim à
+environ 70 % sur le code (architecture, revues, DevOps), soit ≈ 27 jours de développement, plus
+la QA. **Vélocité de départ estimée : 20 points**, corrigée après chaque sprint.
+
 ## 3. Cartographie des compétences (grille de 1 à 4)
 
 1 = notions · 2 = autonome sur des tâches simples · 3 = autonome · 4 = expert, peut former.
 
-| Compétence | Gaiane | Karim | Jonas | Sarah | Hugo | Amara | Paul | Yuki |
-| - | - | - | - | - | - | - | - | - |
-| NestJS / Node.js | 3 | 4 | 3 | 2 | 1 | – | 1 | 2 |
-| PostgreSQL / Prisma | 3 | 4 | 3 | 1 | 1 | – | 2 | 2 |
-| Temps réel (WebSocket) | 2 | 2 | 4 | 2 | 1 | – | 1 | 1 |
-| React / Next.js | 3 | 1 | 2 | 4 | 2 | 2 | 1 | – |
-| React Native / Expo | 2 | – | 1 | 2 | **1** | 1 | 1 | – |
-| Tests automatisés | 3 | 3 | 3 | 3 | 1 | – | 4 | 2 |
-| CI/CD, Docker | 3 | 2 | 2 | 1 | 1 | – | 2 | 4 |
-| Sécurité (OWASP) | 3 | 3 | 2 | 2 | 1 | – | 2 | 3 |
-| Accessibilité (RGAA) | 2 | 1 | 1 | **4** | 1 | 3 | 3 | – |
-| UX / prototypage | 2 | – | – | 2 | 1 | 4 | 1 | – |
-| Règles JDR / DRAGONS | 4 | 1 | 1 | 1 | 3 | 2 | 1 | – |
-| Français | 4 | 4 | **2 (écrit)** | 4 | 4 | 4 | 4 | 4 |
-| Anglais | **1** | 3 | 4 | 2 | 3 | 3 | 2 | 3 |
+| Compétence | Gaiane | Karim | Jonas | Sarah | Paul |
+| - | - | - | - | - | - |
+| NestJS / Node.js | 3 | 4 | 3 | 2 | 1 |
+| PostgreSQL | 3 | 4 | 3 | 1 | 2 |
+| Temps réel (WebSocket) | 2 | 2 | 4 | 2 | 1 |
+| React (web) | 3 | 1 | 2 | 4 | 1 |
+| React Native / Expo | 2 | – | **2** | 2 | 1 |
+| Keycloak / OIDC | 2 | 3 | 2 | 1 | 1 |
+| Tests automatisés (unitaires, BDD, Playwright) | 3 | 3 | 3 | 3 | 4 |
+| CI/CD, Docker | 3 | **3** | 2 | 1 | 2 |
+| Sécurité (OWASP) | 3 | 3 | 2 | 2 | 2 |
+| Accessibilité (RGAA) | 2 | 1 | 1 | **4** | 3 |
+| UX / UI, design system | 3 | – | – | 3 | 1 |
+| Facilitation agile | 2 | 2 | 1 | 2 | 3 |
+| Règles JDR / DRAGONS | 4 | 1 | 1 | 1 | 1 |
+| Français | 4 | 4 | **2 (écrit)** | 4 | 4 |
+| Anglais | **1** | 3 | 4 | 2 | 2 |
 
 **Écarts identifiés**, qui alimentent le plan de compétences (§6) :
 
-1. Personne n'atteint le niveau 3 en React Native / Expo.
-2. La connaissance du domaine du JDR est faible chez la plupart des membres.
-3. Jonas ne parle pas français, alors que la cliente communique en français.
-4. La PO (Gaiane) a un niveau d'anglais basique, alors que l'anglais est la langue d'échange avec Jonas.
+1. Personne n'atteint le niveau 3 en React Native / Expo, alors que Jonas porte le mobile.
+2. Le DevOps repose sur Karim seul, qui n'est pas expert (risque de personne unique).
+3. Plus de designer dans l'équipe : l'UI repose sur Sarah et sur les maquettes de la PO.
+4. La connaissance du domaine du JDR est faible chez tous, sauf la PO.
+5. Jonas ne parle pas français, alors que la cliente communique en français.
+6. La PO a un niveau d'anglais basique, alors que les rituels oraux avec Jonas sont en anglais.
 
 ## 4. Responsabilités (RACI simplifié)
 
 R = réalise · A = approuve (un seul par ligne) · C = consulté · I = informé.
 
-| Activité | Cliente | PO (Gaiane) | SM | Tech Lead | Devs | UX | QA | DevOps |
-| - | - | - | - | - | - | - | - | - |
-| Expression et validation du besoin | A | R | I | C | I | C | I | – |
-| Priorisation du backlog | C | A/R | C | C | I | C | I | I |
-| Planning, budget, reporting client | I | A/R | C | C | – | – | – | – |
-| Choix d'architecture (ADR) | – | C | – | A/R | C | – | C | C |
-| Prototype et maquettes | C | A | – | C | C | R | C | – |
-| Développement d'une story | – | C | – | A | R | C | C | – |
-| Recette d'une story | C | A | – | C | C | C | R | – |
-| Mise en production | I | A | I | C | C | – | C | R |
-| Traitement d'une anomalie en production | I | A | – | C | R | – | R (N1) | R |
-| Animation des rituels | – | C | A/R | C | C | C | C | C |
+| Activité | Cliente | PO (Gaiane) | Tech Lead (Karim) | Devs (Jonas, Sarah) | QA (Paul) |
+| - | - | - | - | - | - |
+| Expression et validation du besoin | A | R | C | I | I |
+| Priorisation du backlog | C | A/R | C | I | I |
+| Rédaction des tickets | – | A/R | C | C | C |
+| Planning, budget, reporting client | I | A/R | C | – | – |
+| Choix d'architecture (ADR) | – | C | A/R | C | C |
+| Design system et écrans | C | A | C | R (Sarah) | C |
+| Développement d'un ticket | – | C | A | R | C |
+| Scénarios BDD et recette | C | A | C | C | R |
+| Mise en production | I | A | R | C | C |
+| Traitement d'une anomalie en production | I | A | R | R | R (N1) |
+| Animation des rituels | – | C | C | C | A/R |
 
 ## 5. Management et communication
 
 ### Styles managériaux par situation (modèle situationnel de Hersey et Blanchard)
 
-En tant que cheffe de projet, Gaiane adapte son style à la maturité de chacun sur la mission
-confiée :
+En tant que cheffe de projet, Gaiane adapte son style à la maturité de chacun **sur la mission
+confiée** :
 
 | Persona | Situation | Style | Concrètement |
 | - | - | - | - |
-| Hugo (alternant) | Débute en React Native | **Directif** | Tâches découpées finement, binôme avec Sarah, points courts fréquents |
-| Jonas | Compétent, mais nouveau dans l'agence, à distance et étranger au domaine du JDR | **Persuasif** | Expliquer le pourquoi des règles métier, sessions de découverte du jeu, points individuels réguliers |
-| Amara, Paul | Experts, mais leur adhésion à la démarche compte | **Participatif** | Co-construction du prototype et de la stratégie de test |
-| Karim, Sarah, Yuki | Experts autonomes | **Délégatif** | Ownership (architecture, accessibilité, exploitation), objectifs fixés et moyens libres |
+| Jonas (mobile) | Compétent en back, débute avec Expo, à distance, étranger au domaine du JDR | **Persuasif** | Expliquer le pourquoi des règles métier, tickets mobile découpés finement, binôme avec Sarah sur React, points individuels réguliers |
+| Karim (DevOps) | Expert en architecture, nouveau périmètre DevOps | **Participatif** | Co-construction de la CI et des environnements ; délégatif sur l'architecture |
+| Paul (facilitation) | Expert QA, nouveau rôle de facilitateur | **Participatif** | Préparer ensemble les premiers rituels, puis le laisser animer |
+| Sarah | Experte autonome (front, accessibilité) | **Délégatif** | Ownership de l'accessibilité et du design system, objectifs fixés et moyens libres |
 
 ### Contexte international (Jonas, Berlin)
 
 | Support | Langue | Justification |
 | - | - | - |
 | Code (identifiants) | Anglais | Standard du métier |
-| Commits, issues, PR, revues de code | **Anglais** simple, avec des modèles d'issue et de PR | Langue commune avec Jonas |
+| Issues, PR, commits, revues de code | **Français** simple, avec des modèles d'issue et de PR | Jonas lit le français écrit (B1) ; la PO, la cliente et le jury sont francophones |
 | Rituels oraux avec Jonas | Anglais | Jonas ne parle pas français |
-| Commentaires de code, Swagger | Français | Jonas lit le français écrit (B1) ; cela facilite la relecture par la cliente, la PO et le jury |
+| Commentaires de code, OpenAPI | Français | Relecture facilitée pour la cliente, la PO et le jury |
 | Documentation, échanges client | Français | La cliente et le jury sont francophones |
 
 - Même fuseau horaire (CET) ; venue à Lyon une semaine par trimestre (revue, rétrospective,
   atelier d'équipe).
 - Attention aux différences culturelles : communication allemande plus directe ; accord de
-  fonctionnement d'équipe co-écrit au sprint 0.
+  fonctionnement d'équipe co-écrit au sprint 1.
 
 ### Aménagements (Sarah, RQTH, malentendante)
 
@@ -113,26 +120,23 @@ confiée :
 - daily hybride (tour de table écrit sur le canal d'équipe, puis échange oral court) ;
 - casque adapté financé dans le cadre de la RQTH.
 
-### Alternance (Hugo)
-
-Planning calé sur son rythme d'école ; tuteur désigné (Karim). Les missions évaluées par son école
-sont intégrées au backlog.
-
 ### Outils
 
 GitHub (issues, PR, Projects) comme source de vérité ; canal d'équipe asynchrone ; visio pour les
 rituels ; comptes rendus dans `docs/agile/`.
 
-## 6. Plan de compétences et recrutement (amorce)
+## 6. Plan de compétences
 
 | Besoin | Réponse | Échéance |
 | - | - | - |
-| React Native / Expo (niveau 3 requis) | **Formation** d'Hugo (parcours en ligne, binôme avec Sarah) et **recrutement** d'un·e dev mobile confirmé·e en freelance pour 2 sprints au démarrage (fiche de poste à rédiger) | Avant P2 |
-| Domaine du JDR | Atelier « découverte de DRAGONS » animé par la PO : une partie d'initiation | Sprint 0 |
+| React Native / Expo (niveau 3 visé pour Jonas) | Parcours de formation Expo, binôme avec Sarah (React), tickets mobile découpés finement | Sprints 1 à 3 |
+| DevOps (risque de personne unique) | Montée en compétence de Karim ; documentation des environnements ; Jonas en suppléant | Sprints 1 à 2 |
+| UI sans designer | Sarah s'appuie sur les maquettes et la direction artistique validées ; Amara (UX, autre projet de l'agence) sollicitée ponctuellement pour les tests utilisateurs | Continu |
+| Domaine du JDR | Atelier « découverte de DRAGONS » animé par la PO : une partie d'initiation | Sprint 1 |
 | Accessibilité pour tous | Atelier RGAA animé par Sarah | Sprint 1 |
-| Temps réel côté front | Transfert de compétences de Jonas vers Sarah et Hugo | P2 |
+| Facilitation (Paul) | Formation Scrum Master courte, accompagnement de la PO sur les premiers rituels | Sprint 1 |
 | Français pour Jonas (facultatif) | Cours financés par l'agence, à son initiative | Continu |
-| **Anglais pour la PO (Gaiane)** | Modèles d'issue et de PR, glossaire technique FR/EN, cours d'anglais professionnel (CPF), pratique au quotidien | Continu |
+| Anglais pour la PO | Glossaire technique FR/EN, cours d'anglais professionnel (CPF), pratique dans les rituels avec Jonas | Continu |
 
 ## 7. Points de vigilance sur les rôles
 
@@ -143,14 +147,31 @@ rituels ; comptes rendus dans `docs/agile/`.
   référentiel (BC03.4) demande pourtant de « piloter l'équipe ». D'où la double casquette PO et
   cheffe de projet, fréquente en entreprise : pilotage du planning, du budget, du staffing et des
   compétences. Les développeurs restent maîtres de la façon de réaliser.
+- **QA et facilitateur.** Paul anime les rituels sans arbitrer le contenu (rôle de la PO) ni la
+  technique (rôle de l'équipe). Le cumul est surveillé en rétrospective : si la recette prend du
+  retard, la facilitation passe en rotation.
+- **Doubles casquettes.** Chaque cumul (Karim DevOps, Jonas mobile, Sarah UI) est un risque de
+  surcharge, suivi dans la vélocité et dans la matrice des risques.
 
 ## 8. Lien entre l'équipe fictive et la réalisation réelle
 
-Toute la réalisation est faite par Gaiane, à raison de quelques heures par semaine. La simulation
-porte sur l'**organisation**, pas sur le volume de travail.
+Toute la réalisation est faite par Gaiane, **en décalé**, à son rythme. La simulation porte sur
+l'**organisation**, pas sur le volume de travail.
 
-- **On estime en points de complexité**, une unité indépendante de qui réalise.
-- **Scénario « équipe »** : la vélocité théorique de l'équipe convertit les points en jours-homme,
-  puis en coûts. Elle sert au budget (BC01.9) et au planning présenté à la cliente (BC03.1).
-- **Scénario « réel »** : la vélocité mesurée sert au pilotage et aux arbitrages (BC03.2, BC03.3).
-- Chaque issue est attribuée au **persona porteur** (label `persona:karim`, etc.).
+- **On estime en points de complexité** (Fibonacci), une unité indépendante de qui réalise.
+- **Scénario « équipe »** : la vélocité théorique (20 points par sprint au départ) convertit les
+  points en jours-homme, puis en coûts. Elle sert au budget (BC01.9) et au planning présenté à la
+  cliente (BC03.1).
+- **Scénario « réel »** : les sprints sont réalisés en décalé ; un sprint se termine quand son
+  contenu est fait ou arbitré. Les écarts servent au pilotage et aux arbitrages (BC03.2, BC03.3).
+- Chaque issue est attribuée à un **persona porteur** (étiquette `persona:karim`, etc.).
+
+## 9. Historique : de l'équipe de cadrage à l'équipe de réalisation
+
+| Date | Événement | Motif |
+| - | - | - |
+| 2026-11-20 | Équipe de cadrage à 9 personnes (v3) | Besoins du cadrage : recherche utilisateur, facilitation des ateliers, étude de l'hébergement |
+| 2026-12-15 | Équipe de réalisation à 5 personnes (v4) | Fin du cadrage ; équipe plus crédible pour la taille du produit et son budget. Thomas (Scrum Master), Amara (UX/UI), Yuki (DevOps) et Hugo (alternant mobile) sont réaffectés à d'autres projets de l'agence ; leurs rôles sont repris en doubles casquettes (§2) |
+
+Les documents du cadrage (sprint SP-00.1, guides d'entretien, état de l'existant) gardent les
+noms de l'équipe de l'époque.

@@ -10,6 +10,8 @@
 | 0.6 | 2026-11-20 | Équipe fictive validée (Gaiane PO et cheffe de projet) ; commanditaire Marion Leclerc ; règles de langue ; GitHub Projects | Gaiane |
 | 0.7 | 2026-11-24 | Glossaire : partie et séance (au lieu de « session / salon »), demande d'adhésion, entrée du journal, peuple, classe, maîtrise. Vocabulaire aligné dans tout le document | Gaiane |
 | 0.8 | 2026-11-24 | Principe n°4 : pas d'annulation en V1, actions du MJ datées et visibles | Gaiane |
+| 0.9 | 2026-11-29 | Maquillage invisible pour le joueur ; surcharge signalée « Modifié », sans date à l'écran ; actions du MJ horodatées dans les logs seulement ; un seul jet en attente par joueur. Principe n°6 : distances et portées affichées, sans carte ni position en V1. Jet demandé par le MJ avec un DD ; vrai dé saisi par le joueur ; initiative classée par le système, égalités tranchées par le MJ ; coup critique après la V1. Périmètre MVP : verdict limité à la validation (réussite ou échec). Jets à arbitrer du plus ancien au plus récent ; un MJ mène une seule partie à la fois | Gaiane |
+| 0.10 | 2026-11-30 | Jet de groupe ; fin de tour par le joueur, avertissement du MJ ; ordre d'initiative fixe ; attaque d'opportunité avec pause ; PJ joués par le MJ (absent ou sans compte, V1) ; distances entre alliés ; jets contre la mort ; glossaire (PJ, demande de jet, attaque d'opportunité, jet contre la mort) | Gaiane |
 
 Les éléments marqués **[PROPOSÉ]** sont des recommandations qui attendent une validation. Une fois
 validés, ils deviennent des ADR dans `docs/adr/`. La correspondance détaillée entre compétences et
@@ -73,17 +75,50 @@ un but en soi. Le périmètre et le planning sont pilotés par la couverture du 
 ## 4. Principes métier (non négociables)
 
 1. **Le MJ a le dernier mot.** Le système calcule un résultat ; le MJ rend un **verdict**
-   (réussite, échec, valeur modifiée). Le joueur voit le verdict, jamais le calcul s'il est maquillé.
+   (réussite, échec, valeur modifiée). Le joueur voit le verdict, jamais le calcul s'il est maquillé,
+   ni le fait qu'il l'a été. Un joueur n'a qu'**un seul jet en attente** de verdict à la fois.
+   Côté MJ, les jets à arbitrer s'affichent **du plus ancien au plus récent** (premier arrivé,
+   premier traité).
+   Le MJ peut **demander un jet** à **un joueur ou à tout le groupe** (jet de groupe), par exemple
+   un jet de sauvegarde, avec un DD : le
+   joueur reçoit la fenêtre de jet, avec le type de jet toujours affiché et le DD visible ou caché,
+   au choix du MJ. Le joueur peut aussi lancer un vrai dé
+   sur la table et saisir son résultat ; seul le score est envoyé. **Initiative** : chaque joueur
+   saisit son jet, le MJ saisit ceux des ennemis, et le système classe les combattants. En cas
+   d'égalité, les joueurs choisissent l'ordre entre eux, le MJ entre les ennemis, puis le MJ fixe
+   l'ordre final. Le coup critique (20 naturel) est prévu après la V1.
+   **Tours** : un joueur termine son tour lui-même. Le MJ peut passer au tour suivant à sa place ;
+   s'il reste des jets à arbitrer, il est prévenu, sans blocage. L'ordre d'initiative ne change plus
+   pendant le combat ; un combattant qui arrive en cours de combat s'y insère selon son score.
+   Un combattant n'attaque que pendant son tour, sauf l'**attaque d'opportunité** (réaction, quand
+   un adversaire quitte son allonge) : elle met le combat en pause, côté MJ et côté joueurs,
+   jusqu'au verdict.
+   **Mort** : à 0 PV, un PJ tombe inconscient et lance des jets contre la mort (règles 5e). Il ne
+   revient pas automatiquement à 1 PV en fin de combat.
 2. **Calcul automatique, surcharge libre.** Les valeurs de la fiche sont **calculées
    automatiquement** par défaut, et le MJ peut surcharger n'importe laquelle :
-   `valeur effective = surcharge MJ ?? valeur calculée`. Une surcharge est visible, datée et
-   révocable.
+   `valeur effective = surcharge MJ ?? valeur calculée`. Une surcharge est signalée sur la fiche
+   par la mention « Modifié » et elle est révocable.
 3. **Improvisation d'abord.** Aucune règle n'est bloquante. Les automatismes sont des **suggestions**.
-4. **Traçabilité.** Chaque modification faite par le MJ (surcharge, verdict) est datée et visible.
+4. **Traçabilité.** Chaque modification faite par le MJ (surcharge, verdict) est **horodatée dans
+   les logs** de l'application. Elle n'est pas datée à l'écran.
    L'historique consultable et l'annulation sont prévus après la V1 (entretien du 24/11 : trop de
    complexité pour une première version).
 5. **Un rôle par partie, pas par compte.** Un même utilisateur peut être MJ d'une partie et joueur
-   dans une autre.
+   dans une autre. Un MJ **mène une seule partie à la fois** : quitter la partie clôt la séance
+   en cours et déconnecte tous les joueurs.
+6. **Positions gérées autour de la table, pas dans l'application.** En V1, l'application ne gère
+   ni carte ni position. Elle **informe** : portée de chaque arme et de chaque sort, compteur de
+   déplacement du tour (vitesse, par pas de 1,5 m). Au lancement du combat, le MJ indique la
+   **distance de départ** entre chaque ennemi et chaque joueur, **et entre alliés**. Quand un joueur cible un ennemi
+   et avance ou recule, la distance qui les sépare change. Les distances sont des **repères** : le
+   joueur corrige lui-même celles des autres ennemis touchés par son déplacement, et le MJ peut
+   en corriger une à tout moment. Chaque arme et chaque sort affiche alors
+   « à portée », « portée longue » ou « hors de portée », sans rien bloquer : le MJ tranche. Les
+   suggestions de règle (désavantage à longue portée) puis les positions (zones ou carte) sont
+   prévues après la V1.
+7. **PJ joués par le MJ.** Un PJ peut exister sans compte joueur. Le MJ joue tout PJ dont le
+   joueur est absent, hors ligne ou sans l'application ; ses jets sont visibles par la table.
 
 ## 5. Acteurs et parties prenantes
 
@@ -101,7 +136,7 @@ utilisateurs bêta-testeurs, équipe fictive, Studio Agate (ayant droit), école
 
 | Terme FR | Terme code (EN) | Définition |
 | - | - | - |
-| Personnage joueur (PJ) | `Character` | Fiche appartenant à un utilisateur, réutilisable entre parties |
+| Personnage joueur (PJ) | `Character` | Fiche appartenant à un utilisateur, ou à la partie si le joueur n'a pas de compte (jouée par le MJ) ; réutilisable entre parties |
 | Personnage non joueur (PNJ) / ennemi | `NonPlayerCharacter` | Instance créée par le MJ dans une partie, souvent à partir d'une créature du bestiaire |
 | Créature (bestiaire) | `Creature` | Entrée de référence du compendium (profil type) |
 | Peuple | `Species` | Origine du personnage (donnée de référence du compendium) |
@@ -112,10 +147,13 @@ utilisateurs bêta-testeurs, équipe fictive, Studio Agate (ayant droit), école
 | Participation | `Seat` | Lien entre un utilisateur, une partie et le PJ engagé. Une **demande d'adhésion** est une participation au statut « demandée » |
 | Code d'invitation | `InviteCode` | Code court permettant de rejoindre une partie |
 | Jet de dés | `Roll` | Expression de dés (ex. `1d20+5`) et son résultat calculé |
+| Demande de jet | `RollRequest` | Jet demandé par le MJ à un joueur ou au groupe, avec un DD visible ou caché |
 | Verdict | `Ruling` | Décision du MJ sur un jet : validé, maquillé ou modifié, visible ou caché |
 | Surcharge | `Override` | Valeur imposée par le MJ à la place d'une valeur calculée |
-| Entrée du journal | `ActionLogEntry` | Action du MJ horodatée, consultable et annulable (journal d'actions de la partie) |
+| Entrée du journal | `ActionLogEntry` | Action du MJ horodatée dans les logs (journal d'actions de la partie). Consultation et annulation prévues après la V1 |
 | Combat | `Encounter` | Affrontement avec ordre d'initiative et tours |
+| Attaque d'opportunité | `OpportunityAttack` | Attaque au corps à corps avec la réaction, quand un adversaire quitte l'allonge ; met le combat en pause jusqu'au verdict |
+| Jet contre la mort | `DeathSave` | Jet d'un PJ à 0 PV : 3 réussites, il est stabilisé ; 3 échecs, il meurt |
 | État | `Condition` | Effet appliqué à un personnage (empoisonné, à terre…) |
 | Compendium | `Compendium` | Données de référence : bestiaire, encyclopédie, sorts, objets, règles |
 
@@ -306,16 +344,20 @@ hébergeur.
 | Compatibilité | APK : Android 10 et plus ; web : navigateurs récents ; MJ ≥ 1024 px |
 | Maintenabilité | Clean Architecture, frontières vérifiées en CI, couverture ≥ 80 % sur `domain/` et `application/`, ADR à jour |
 
-## 11. Organisation du projet (équipe fictive complète)
+## 11. Organisation du projet (équipe fictive)
 
-- **Méthode** : Scrum, avec des sprints de 2 semaines, un Kanban dans GitHub Projects et des user
-  stories estimées en points.
-- **Équipe fictive** : 9 personas, équipe autonome sans pôle transverse. Gaiane y est **Product Owner
+- **Méthode** : Scrum, avec des sprints de 2 semaines **simulés** (contenu dimensionné pour
+  l'équipe fictive, réalisation en décalé), un Kanban dans GitHub Projects et des tickets estimés
+  en points (Fibonacci).
+- **Équipe fictive** : 5 personas depuis le 15/12/2026 (9 pendant le cadrage), équipe autonome
+  sans pôle transverse, avec des doubles casquettes. Gaiane y est **Product Owner
   et cheffe de projet**. Composition, compétences, RACI, styles managériaux, aménagements et
   contexte international (dev à Berlin) : voir [docs/agile/equipe.md](../agile/equipe.md).
-- **Outil** : GitHub Projects (tableau Kanban, itérations pour les sprints, champ « points »,
-  graphiques d'avancement). En phase d'exploitation (P4), passage en **Kanban pur**.
-- **Langues** : documentation et commentaires en français ; code, commits, issues et PR en anglais.
+- **Outil** : GitHub Projects (tableau Kanban « Rolliste — Développement », champ « Sprint » en
+  liste, champ « Estimation », graphiques d'avancement), relié au dépôt de code public
+  `BielsaG/rolliste`. En phase d'exploitation (P4), passage en **Kanban pur**.
+- **Langues** : code en anglais ; documentation, commentaires, issues, PR et commits en français
+  (préfixe Conventional Commits en anglais) ; rituels oraux avec Jonas en anglais.
 - **Artefacts de pilotage (BC03)** :
   - planning et ordonnancement ;
   - tableau de bord d'indicateurs (vélocité, burndown, taux d'anomalies) ;
@@ -338,9 +380,9 @@ ensuite les fonctionnalités**. Le MVP est une **tranche verticale** qui suffit 
 
 | Phase | Contenu | Blocs alimentés | Estimation |
 | - | - | - | - |
-| P0 — Cadrage | Commanditaire, parties prenantes, entretien de besoin, opportunités et menaces, faisabilité, risques, veille, étude comparative, équipe fictive, estimation de charge et budget, architecture et modélisation UML, CDC v1, ADR | **BC01**, BC03 | 41,5 h |
-| P1 — Socle | Monorepo, environnements de dev et de test, CI, déploiement continu, supervision, Renovate, prototype (maquettes) | BC02, BC04 | 25 h |
-| P2 — Tranche verticale MVP | Authentification, PJ avec calcul automatique (sous-ensemble), partie, séance et invitation, jet → verdict en temps réel, modification de fiche par le MJ ; tests unitaires | **BC02** | 80 h |
+| P0 — Cadrage | Commanditaire, parties prenantes, entretien de besoin, opportunités et menaces, faisabilité, risques, veille, étude comparative, équipe fictive, estimation de charge et budget, architecture et modélisation UML, wireframes et maquettes (prototype mobile joueur et web MJ), CDC v1, ADR | **BC01**, BC02, BC03 | 41,5 h |
+| P1 — Socle | Monorepo, environnements de dev et de test, CI, déploiement continu, supervision, Renovate | BC02, BC04 | 25 h |
+| P2 — Tranche verticale MVP | Authentification, PJ avec calcul automatique (sous-ensemble, dont les sorts : emplacements, DD de sauvegarde et bonus d'attaque), partie, séance et invitation, jet → verdict en temps réel (en V1, le MJ valide le résultat du joueur : réussite ou échec ; maquillage, modification, visibilité et note du verdict après la V1), modification de fiche par le MJ ; combat simple : initiative, jets d'attaque et de dommages, PV ajustés par le MJ ; ennemis choisis dans le bestiaire (données inventées en attendant Studio Agate) ou saisis à la main (temporaires, pour le combat en cours ; bestiaire personnalisé du MJ après la V1) ; états, repos court et repos long (camp, déclenchés par les joueurs) après la V1 ; tests unitaires | **BC02** | 80 h |
 | P3 — Recette et mise en production | Cahier de recettes, plan de correction, manuels (déploiement, utilisation, mise à jour), bêta avec de vrais joueurs | BC02, BC03 | 25 h |
 | P4 — Exploitation | Plusieurs mois de bêta : anomalies consignées, correctifs, mises à jour, journal des versions, support, satisfaction | **BC04**, BC03 | 20 h (étalées) |
 | P5 — Pilotage continu | Tableaux de bord, comptes rendus, arbitrage, évaluation de l'équipe | **BC03** | 20 h (étalées) |

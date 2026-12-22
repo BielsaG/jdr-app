@@ -1,6 +1,6 @@
 # 0001 — Monolithe modulaire prêt pour les microservices
 
-- **Statut** : Proposée (en attente de la décision de la PO)
+- **Statut** : Abandonnée le 2026-12-14 (refonte de l'architecture, voir [archives](../archives/cadrage-initial-2026-11/README.md)) ; nouvelle ADR à rédiger
 - **Date** : 2026-11-26
 - **Décideurs** : Karim (Tech Lead), Gaiane (PO)
 - **Issue** : #17

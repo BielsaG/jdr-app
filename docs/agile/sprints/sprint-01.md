@@ -1,97 +1,104 @@
-# Sprint 1 — du 23/11/2026 au 04/12/2026
+# Sprint SP-01 — du 15/12/2026 au 19/12/2026
 
-> Phase P0 (cadrage), étapes 0 et 1. Méthode : [methode.md](../methode.md).
-> Tableau : [GitHub Projects « Rolliste »](https://github.com/users/BielsaG/projects/3), filtre
-> `sprint:"Sprint 1"`.
+> Phase de développement, premier sprint. Méthode : [methode.md](../methode.md).
+> Tableau : [GitHub Projects « Rolliste — Développement »](https://github.com/users/BielsaG/projects/4),
+> filtre `sprint:"SP-01"`. Code : dépôt [BielsaG/rolliste](https://github.com/BielsaG/rolliste).
 
-## Avant le sprint (préparation, 20/11/2026)
+## Planification (15/12/2026)
 
-Travail réalisé avant le démarrage du premier sprint, hors vélocité :
+**Participants** : Gaiane (PO), Karim (Tech Lead), Jonas (en anglais), Sarah, Paul (facilitateur).
 
-- #1 Équipe fictive : terminée et validée.
-- #14 Diagrammes de cas d'utilisation v0.2 : en relecture par la PO.
-- Cahier des charges v0.6, plan de cadrage, matrice RNCP, logo (première ébauche).
+**Objectif de sprint** (revu le 15/12/2026) : *le socle est prêt : les trois applications démarrent
+en local avec leurs services, chaque PR est vérifiée par la CI et chaque fusion sur `main` produit
+une version.*
 
-## Planification (20/11/2026)
+**Périmètre** :
 
-**Participants** : Gaiane (PO), Thomas (Scrum Master), Amara, Karim. Jonas était excusé ; un résumé
-en anglais lui est transmis.
+| Ticket | Livrable | Persona | Points |
+| - | - | - | - |
+| RL-001 | Initialisation du monorepo Nx | Karim | 3 |
+| RL-002 | Environnement local (PostgreSQL et Keycloak) | Karim | 2 |
+| RL-003 | Configuration de Keycloak | Karim | 3 |
+| RL-004 | Intégration continue | Karim | 3 |
+| RL-005 | Règles du dépôt GitHub | Karim | 3 |
+| RL-006 | Gestion des versions | Karim | 2 |
+| RL-007 | Squelette de l'API | Karim | 3 |
+| RL-008 | Squelette de l'application joueur | Jonas | 3 |
+| RL-009 | Squelette du site MJ | Sarah | 2 |
+| | **Engagement initial** | | **24** |
+| RL-023 | Analyse de la qualité du code (SonarQube Cloud) — ajouté le 17/12 | Karim | 3 |
+| RL-028 | Anomalie : fermeture automatique des tickets — ajoutée le 18/12 | Karim | 1 |
+| RL-035 | Anomalie : Sonar bloque la fusion du sprint dans `main` — ajoutée le 19/12 | Karim | 2 |
+| | **Total réalisé** | | **30** |
 
-**Objectif de sprint** : *la cliente a exprimé son besoin, et l'existant est analysé.*
-
-**Capacité** :
-
-| Scénario | Capacité | Base |
-| - | - | - |
-| Réel | ~8 h | 4 h par semaine sur 2 semaines |
-| Équipe fictive | Non contraignante pour ce sprint | Livrables de cadrage, portés surtout par la PO |
-
-**Périmètre retenu** :
-
-| Issue | Livrable | Persona | Points | Estimate (h) |
-| - | - | - | - | - |
-| #2 | Méthode de travail (relecture et validation) | Thomas | 2 | 1,5 |
-| #3 | Tableau GitHub Projects (vue Board, limites WIP) | Thomas | 1 | 0,5 |
-| #4 | Demande initiale de la cliente | Gaiane, dans le rôle de Marion | 2 | 1 |
-| #5 | Cartographie des parties prenantes | Gaiane | 2 | 1,5 |
-| #6 | Guide d'entretien et compte rendu | Gaiane | 3 | 2 |
-| #7 | État de l'existant et benchmark | Amara | 3 | 1,5 |
-| | **Total** | | **13** | **8** |
-
-**Ordre de réalisation** : #4 → #6 (l'entretien s'appuie sur la demande) → #5 → #7. #2 et #3 sont
-traités au fil de l'eau.
-
-**Risques identifiés** : la cliente et la PO sont jouées par la même personne. Parade : rédiger #4
-avant de préparer l'entretien, sans relire la documentation de l'équipe.
+**Risque identifié** : sprint très chargé en outillage (CI/CD), domaine que la PO découvre. Parade :
+chaque outil est expliqué et vérifié par la PO avant le commit.
 
 ## Journal
 
-> Trois lignes par séance de travail : fait / à faire / blocages.
-
 | Date | Fait | À faire | Blocages |
 | - | - | - | - |
-| 26/11/2026 | **6 à 8 h, hors périmètre du sprint** : cas d'utilisation v0.3 (#14), 10 séquences du MVP (#19, #32), diagramme de classes (#16), MCD remis en place et complété (#20) | Revenir aux issues du sprint (#5, #7) | Écart de périmètre : voir l'arbitrage ci-dessous |
-| 26/11/2026 | #5 cartographie des parties prenantes et #7 état de l'existant (comparatif vérifié sur les sites officiels) : **objectif du sprint atteint** | Objectif atteint avant la fin du sprint : #8 (SWOT, étape 2) est tiré du backlog avec l'accord de la PO, dans l'ordre du cadrage | — |
-| 26/11/2026 | La PO valide la méthode v1 (#2) : Scrum + tableau Kanban, sprints de 2 semaines, rituels, convention de branche `type/rl-<n°>-description`. Vue Board validée (#3) | Fermer #2 par PR ; revoir la méthode après les cours de gestion de projet | — |
+| 16/12/2026 | RL-001 monorepo Nx (TypeScript strict, ESLint, Prettier) ; RL-002 PostgreSQL 18 et Keycloak dans Docker ; RL-003 realm Keycloak (mot de passe conforme à la CNIL, pseudo sans prénom ni nom) | Intégration continue | Script d'initialisation de base refusé par la PO : base dédiée à Keycloak à la place |
+| 17/12/2026 | RL-004 CI (secrets, qualité, build, tests). Demande de la PO : barrières de qualité bloquantes → RL-023 (Sonar) ajouté au sprint, RL-024 (Lighthouse) au backlog | Sonar et règles du dépôt | — |
+| 18/12/2026 | RL-023 Sonar (barrière en échec, puis verte une fois les actions GitHub figées) ; règles de protection : fusion bloquée tant que la CI est rouge ; RL-005 modèles d'issue et de PR | Gestion des versions | Ticket non fermé à la fusion → anomalie RL-028, corrigée le jour même |
+| 19/12/2026 | RL-006 release-please ; RL-007 API (`/health`, OpenAPI en français) ; RL-008 application Expo validée sur téléphone ; RL-009 site MJ ; RL-035 (CI sécurisée, Sonar limité aux PR et à `main`) ; fusion dans `main` et **version 0.1.0 publiée**. **Objectif atteint** | — | Téléphone non relié au Wi-Fi lors du premier essai Expo ; Sonar refuse la fusion du sprint (note de sécurité C sur la CI) → anomalie RL-035 |
 
-### Arbitrage n°1 — Travail de conception réalisé hors du périmètre du sprint (26/11/2026)
+### Arbitrage n°1 — Contrôle du titre des PR retiré (19/12/2026)
 
-> Preuve BC03.3. Décideurs : Gaiane (PO), Thomas (Scrum Master) ; avis de Karim (Tech Lead).
+Un contrôle automatique du format du titre des PR avait été ajouté avec RL-006. La PO le juge trop
+complexe pour son niveau en CI/CD : il ne bloque plus la fusion. La CI garde un contrôle
+« classique » (secrets, qualité, build, tests, Sonar).
 
-| Élément | Contenu |
-| - | - |
-| **Constat** | L'objectif du sprint porte sur le **besoin** (#2 à #7). Le 26/11, la séance a été consacrée à la **conception** (étapes 3 et 4 du cadrage), prévue plus tard. |
-| **Cause** | Les diagrammes de cas d'utilisation en relecture (#14) ont fait apparaître des incohérences ; leur correction a entraîné les séquences, puis le modèle de données. |
-| **Impact** | 6 à 8 h passées hors périmètre, soit l'équivalent de presque toute la capacité du sprint (~8 h). Risque de ne pas finir #5 et #7 avant le 04/12. En contrepartie, la modélisation UML (BC01.10) est presque terminée. |
-| **Options** | A. Garder les livrables de conception, les rattacher au sprint et reporter #7 au sprint 2.<br>B. Garder les livrables, les compter hors vélocité (comme la préparation du 20/11) et maintenir le périmètre.<br>C. Mettre la conception en pause et revenir strictement au périmètre. |
-| **Décision** | **Option B** (décision de la PO le 26/11/2026) : le travail fait n'est pas perdu, et l'objectif du sprint reste lisible. |
-| **Action** | Rappel en planification du sprint 2 : vérifier que les issues entrant dans le sprint respectent l'ordre du cadrage, ou justifier l'écart. |
+### Arbitrage n°2 — Docker séparé du lancement des applications (19/12/2026)
 
-## Revue (04/12/2026)
+Les services Docker et les applications se lancent séparément, selon la pratique courante en
+entreprise. Une commande unique `npm run dev` enchaîne les deux pour le développement. Pas de sonde
+de santé en CI (déjà couverte par les tests d'intégration) ; un test après déploiement est prévu
+avec le déploiement continu.
 
-> Démonstration des livrables à la cliente, retours et décisions.
+### Arbitrage n°3 — Outil officiel d'Expo plutôt que le générateur Nx (19/12/2026)
 
-- Livrables présentés :
-- Retours de la cliente :
-- Objectif de sprint atteint : oui / non
+Le générateur Nx installe au mieux Expo SDK 56, alors qu'Expo Go ne lance que la dernière version
+(SDK 58). L'application joueur est générée avec `create-expo-app` et se lance directement avec
+Expo ; Nx garde les tests, le lint et la CI.
 
-**Indicateurs** :
+### Arbitrage n°4 — Exception unique sur la PR de version (19/12/2026)
 
-| Indicateur | Valeur |
-| - | - |
-| Points terminés / engagés | / 13 |
-| Heures réelles / estimées | / 8 h |
-| Compétences RNCP passées à ✅ | |
+Le fichier `.prettierignore` (CHANGELOG et manifeste de release-please) a été ajouté directement
+dans la PR de version 0.1.0, sans ticket, et le CHANGELOG a été nettoyé à la main (RL-001 en
+double, « init commit »). Désormais, toute modification passe par un ticket et la branche de
+sprint. Reste à régler : le commit de fusion du sprint réapparaîtra dans chaque CHANGELOG.
 
-## Rétrospective (04/12/2026)
+## Revue (19/12/2026)
+
+**Démonstration** : l'API répond sur `/health` et présente sa documentation OpenAPI en français ;
+l'application joueur s'ouvre sur un téléphone Android (Expo Go) ; le site MJ s'ouvre dans le
+navigateur ; une PR dont un contrôle échoue ne peut pas être fusionnée ; la version 0.1.0 est publiée avec son
+CHANGELOG en français.
+
+**Points à faire valider par la cliente** (règles proposées le 14/12/2026) :
+
+- un personnage n'est engagé que dans une seule partie active à la fois ;
+- une modification du MJ ne vaut que dans sa partie ;
+- deux joueurs peuvent avoir le même pseudo : un numéro (`Pseudo#1234`) les distingue.
+
+**Retours de la cliente** : *à compléter par Gaiane, dans le rôle de Marion Leclerc.*
+
+## Rétrospective (19/12/2026)
 
 | Continuer | Arrêter | Commencer |
 | - | - | - |
-| | | |
+| **Karim** : CI bloquante et Sonar dès le premier sprint ; ils ont relevé cinq vrais problèmes (actions non figées, fuite d'information par `/health`, couverture mal attribuée, faux secret, adresse en `http`) | **Gaiane** : empiler de l'outillage non demandé (contrôle du titre des PR, modèles d'issue non expliqués) | **Gaiane** : expliquer chaque outil de CI/CD en trois lignes et le faire valider avant de l'ajouter |
+| **Paul** : vérification par la PO de chaque scénario Gherkin sur la vraie application avant le commit | **Karim** : les commentaires qui répètent le code (l'un d'eux a été pris pour un secret par Sonar) | **Karim** : rédiger les ADR au fil de l'eau (cinq en retard : BFF, barrières de qualité, Vitest, Zod, accès aux données) |
+| **Jonas** : préférer l'outil officiel quand le générateur Nx est en retard | **Paul** : mettre des valeurs personnelles dans `.env.example`, le modèle partagé | **Jonas** : tester tôt sur un vrai téléphone (réseau, pare-feu) |
+| **Tous** : citer les sources officielles de chaque choix | | **Sarah** : contrôler l'accessibilité automatiquement (Lighthouse, RL-024) |
 
-**Action d'amélioration retenue pour le sprint 2** :
+**Action d'amélioration retenue pour le sprint SP-02** : rattraper les ADR en retard avant de
+commencer le code de SP-02.
 
 ---
 
-*Summary for Jonas (EN): Sprint 1 goal is "the client has expressed her need and the existing
-situation is analysed". Scope: #2, #3, #4, #5, #6, #7 (13 points, about 8 hours).*
+*Summary for Jonas (EN): Sprint SP-01 goal "the foundation is ready" is met: 30 points delivered
+(24 committed, plus SonarQube and two bug fixes). Version 0.1.0 released. The API, the Expo player app and the GM web app run
+locally; every PR is blocked until CI and the Sonar quality gate pass. Retrospective action for
+SP-02: write the overdue ADRs before coding. Keep testing on a real phone early.*
