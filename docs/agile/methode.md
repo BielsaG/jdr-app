@@ -150,6 +150,19 @@ le CLAUDE.md du dépôt de code.
    la branche du sprint vers `main` (release-please voit ainsi chaque ticket). Branches supprimées
    après fusion.
 5. **Protection** : `main` et `feat/SP-*` n'acceptent que des PR avec la CI au vert (dépôt public).
+   Règles GitHub (rulesets), exportées dans `.github/rulesets/` du dépôt rolliste :
+
+   | Règle | `main` | `feat/SP-*` |
+   | - | - | - |
+   | PR obligatoire (pas de push direct) | oui | oui |
+   | Push forcé | interdit | interdit |
+   | Suppression de la branche | interdite | permise (fin de sprint) |
+   | Méthode de fusion | commit de fusion | squash |
+   | Contrôles obligatoires | CI (7 contrôles) + barrière SonarQube | CI (7 contrôles) + barrière SonarQube |
+6. **Versions** : SemVer calculé par release-please à partir des commits arrivés sur `main`
+   (`feat` → mineure, `fix` → correctif ; avant 1.0.0, un changement cassant ne monte que la
+   mineure). release-please ouvre une PR de version (`CHANGELOG.md`, `package.json`) ; la fusionner
+   crée l'étiquette et la release GitHub.
 
 ## 7. Indicateurs de pilotage (BC03.2)
 

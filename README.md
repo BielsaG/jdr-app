@@ -74,6 +74,7 @@ dans les [ADR](docs/adr/README.md).
 ```
 docs/
   adr/           # décisions d'architecture
+  architecture/  # fonctionnement technique (API, Keycloak)
   agile/         # équipe, méthode de travail, sprints
   archives/      # documents gelés (cadrage initial)
   brand/         # logo et charte graphique
@@ -89,6 +90,7 @@ docs/
 | [Plan de cadrage](docs/cadrage/README.md) | Étapes, livrables et avancement de la phase P0 |
 | [Spécifications](docs/cadrage/03-specifications/README.md) | User stories, diagrammes de cas d'utilisation |
 | [Décisions d'architecture](docs/adr/README.md) | ADR : contexte, options, décision, conséquences |
+| [Architecture](docs/architecture/) | Fonctionnement technique : [API](docs/architecture/api.md), [Keycloak](docs/architecture/keycloak.md) |
 | [Équipe](docs/agile/equipe.md) | Composition, compétences, responsabilités |
 | [Méthode](docs/agile/methode.md) | Scrum, tableau Kanban, flux Git, Definitions of Ready et Done, indicateurs |
 | [Sprints](docs/agile/sprints/) | Planification, arbitrages, revues et rétrospectives |
