@@ -143,9 +143,9 @@ le CLAUDE.md du dépôt de code.
    `feat(RL-007): ajoute la connexion joueur`. Compatible avec release-please, qui calcule la
    version et rédige le `CHANGELOG.md` à chaque arrivée sur `main`.
 3. **Pull request** vers la **branche du sprint en cours** (jamais directement vers `main`), titre
-   au format d'un commit, `Closes #<n°>` dans la description. Relecture avec la checklist.
-   GitHub ne ferme l'issue automatiquement qu'à la fusion dans `main` : une GitHub Action la
-   ferme dès la fusion dans `feat/SP-*`.
+   au format d'un commit, qui désigne le ticket. Relecture avec la checklist. GitHub ne ferme
+   l'issue automatiquement qu'à la fusion dans `main` : une GitHub Action ferme le ticket du titre
+   dès la fusion dans `feat/SP-*` (pas de `Closes #<n°>` à écrire, décision du 22/12/2026).
 4. **Fusion en squash** vers la branche du sprint (un commit par ticket) ; **commit de fusion** de
    la branche du sprint vers `main` (release-please voit ainsi chaque ticket). Branches supprimées
    après fusion.
