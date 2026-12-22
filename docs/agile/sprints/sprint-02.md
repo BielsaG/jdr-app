@@ -33,6 +33,7 @@ besoin, avant d'écrire le code. Ce travail n'est pas estimé en points.
 | RL-018 | Renouvellement de session joueur (best effort) | Jonas | 2 |
 | RL-038 | Rangement du fichier Docker Compose — ajouté le 21/12 | Karim | 1 |
 | RL-042 | Profil local du joueur et tag — découpé de RL-010 le 21/12 | Jonas | 3 |
+| RL-045 | Préfixe `/api/v1` sur toutes les routes — ajouté le 22/12 | Karim | 1 |
 
 ### Arbitrage n°1 — Côté joueur d'abord, côté MJ en SP-03 (19/12/2026)
 
@@ -53,6 +54,15 @@ besoin, avant d'écrire le code. Ce travail n'est pas estimé en points.
   profil local et le tag passent dans RL-042 (3 points, Jonas). Le tag suit le modèle du BattleTag
   de Blizzard : tiré au hasard, nouveau tag quand le pseudo change.
 - **Conséquence** : engagement porté de 12 à 15 points.
+
+### Arbitrage n°3 — Versionnement de l'API (22/12/2026)
+
+- **Contexte** : à la relecture de RL-042, la PO demande que toutes les routes soient versionnées
+  (`/api/v1`), pour faire évoluer l'API sans casser les applications mobiles déjà installées.
+- **Options** : l'intégrer à RL-042 ; le reporter en SP-03 ; créer un ticket dans SP-02.
+- **Décision** (PO) : ticket à part RL-045 (1 point, Karim) dans SP-02, avant les tickets mobiles,
+  pour que RL-011 appelle directement les adresses versionnées. ADR 0015 acceptée.
+- **Conséquence** : engagement porté de 15 à 16 points.
 
 **En cas de retard** : RL-018 est abandonné en premier ; les cinq tickets engagés forment
 l'objectif et ne sont pas négociables.

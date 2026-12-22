@@ -25,6 +25,7 @@ abandonnées ; de nouvelles ADR les remplaceront. Voir
 | [0012](0012-fournisseur-identite-keycloak.md) | Fournisseur d'identité : Keycloak | **Acceptée** | 2026-12-19 |
 | [0013](0013-acces-donnees-kysely.md) | Accès aux données : Kysely | **Acceptée** | 2026-12-21 |
 | [0014](0014-validation-des-jetons.md) | Validation des jetons : @nestjs/authentication | **Acceptée** | 2026-12-21 |
+| [0015](0015-versionnement-api.md) | Versionnement de l'API : préfixe `/api/v1` | **Acceptée** | 2026-12-22 |
 
 ## Modèle
 
