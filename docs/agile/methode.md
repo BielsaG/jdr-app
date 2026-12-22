@@ -120,6 +120,10 @@ qui est en relecture plutôt que d'ouvrir une nouvelle tâche.
 - **Planning poker** fictif : on note la proposition de chaque persona concerné et l'écart discuté
   quand il est significatif. C'est une preuve d'animation d'équipe.
 - **Pas de suivi en heures** (décision du 15/12/2026) : on estime et on pilote uniquement en points.
+- **Tickets et tâches** (décision du 22/12/2026, comme dans Jira) : un **ticket** est chiffré en
+  points et compte dans la vélocité ; une **tâche** n'est pas chiffrée. Elle est créée en
+  sous-issue GitHub d'un ticket du sprint (titre et quelques puces, sans Gherkin) et suit le même
+  flux Git (`chore/RL-XXX`, `chore(RL-XXX): …`).
 
 ## 6. Flux Git (branche de ticket → branche de sprint → `main`)
 
