@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <em>Statut : phase de cadrage (P0) · aucun code applicatif pour l'instant</em>
+  <em>Statut : développement de la V1 · sprint 2 en cours · version 0.1.0</em>
 </p>
 
 ---
@@ -46,29 +46,36 @@ fictive, l'association *La Guilde du Dé*.
 Le détail et les priorités sont dans le [cahier des charges](docs/cadrage/cahier-des-charges.md) et
 les [user stories](docs/cadrage/03-specifications/userStories.md).
 
-## Architecture et technologies (cible)
+## Architecture et technologies
 
 | Couche | Choix |
 | - | - |
 | Application joueur | **Expo** (React Native), livrée en APK Android et en version navigateur |
-| Interface MJ | **Next.js** |
-| API | **NestJS**, monolithe modulaire découpé par contexte métier, Clean Architecture |
+| Interface MJ | **React + Vite**, TanStack Router et TanStack Query |
+| API | **NestJS**, monolithe modulaire découpé par contexte métier, Clean Architecture ; routes versionnées (`/api/v1`) |
+| Authentification | **Keycloak** (OpenID Connect, code + PKCE) |
 | Temps réel | WebSocket (Socket.IO) |
-| Données | **PostgreSQL** (un schéma par module) avec **Prisma** |
-| Documentation de l'API | Swagger (OpenAPI) |
+| Données | **PostgreSQL** (un schéma par module) avec **Kysely** |
+| Documentation de l'API | OpenAPI (Swagger) |
 | Organisation du code | Monorepo **Nx**, TypeScript strict |
-| Hébergement | Offres gratuites : Render (API), Neon (PostgreSQL) |
+| Qualité | GitHub Actions, SonarQube Cloud, Lighthouse CI |
+| Hébergement | À définir |
 
-Les choix sont argumentés dans le cahier des charges (§7 et §8). Les décisions d'architecture
-seront consignées dans [docs/adr/](docs/adr/).
+L'architecture a été repensée le 14/12/2026 (ancien cadrage dans
+[docs/archives/](docs/archives/cadrage-initial-2026-11/README.md)). Les décisions sont consignées
+dans les [ADR](docs/adr/README.md).
 
-## Organisation du dépôt
+## Organisation des dépôts
+
+- **jdr-app** (ce dépôt) : la documentation.
+- **[rolliste](https://github.com/BielsaG/rolliste)** : le code (applications `apps/`,
+  bibliothèques `libs/`).
 
 ```
-apps/            # applications : api, mobile, web (à partir de la phase P1)
-libs/            # modules métier et bibliothèques partagées (à partir de P1)
 docs/
+  adr/           # décisions d'architecture
   agile/         # équipe, méthode de travail, sprints
+  archives/      # documents gelés (cadrage initial)
   brand/         # logo et charte graphique
   cadrage/       # cahier des charges, besoins, spécifications, diagrammes UML
   rncp/          # correspondance entre compétences et preuves
@@ -81,25 +88,25 @@ docs/
 | [Cahier des charges](docs/cadrage/cahier-des-charges.md) | Besoins, contraintes, architecture, planning |
 | [Plan de cadrage](docs/cadrage/README.md) | Étapes, livrables et avancement de la phase P0 |
 | [Spécifications](docs/cadrage/03-specifications/README.md) | User stories, diagrammes de cas d'utilisation |
+| [Décisions d'architecture](docs/adr/README.md) | ADR : contexte, options, décision, conséquences |
 | [Équipe](docs/agile/equipe.md) | Composition, compétences, responsabilités |
-| [Méthode](docs/agile/methode.md) | Scrum, tableau Kanban, Definitions of Ready et Done, indicateurs |
+| [Méthode](docs/agile/methode.md) | Scrum, tableau Kanban, flux Git, Definitions of Ready et Done, indicateurs |
+| [Sprints](docs/agile/sprints/) | Planification, arbitrages, revues et rétrospectives |
 | [Matrice RNCP](docs/rncp/matrice-RNCP39583.md) | Suivi des preuves pour les 34 compétences |
 
 ## Suivi du projet
 
-- **Tableau** : [GitHub Projects « Rolliste »](https://github.com/users/BielsaG/projects/3)
-  (sprints de 2 semaines).
-- **Branches** : `type/<n° d'issue>-description` (ex. `docs/5-stakeholders`), puis une pull request
-  vers `main`.
-- **Commits** : [Conventional Commits](https://www.conventionalcommits.org/fr/), en anglais
-  (ex. `feat(table): add invite code generation`).
-- **Langues** : code, commits, issues et PR en anglais ; documentation et commentaires de code en
+- **Développement** : [kanban « Rolliste — Développement »](https://github.com/users/BielsaG/projects/4)
+  (tickets `RL-XXX`, sprints de 2 semaines).
+- **Cadrage** : [GitHub Projects « Rolliste »](https://github.com/users/BielsaG/projects/3).
+- **Branches, commits et versions** : voir la [méthode](docs/agile/methode.md) (§6).
+- **Langues** : code en anglais ; documentation, commentaires de code, commits, issues et PR en
   français.
 
 ## Démarrage
 
-L'installation et le lancement en local seront documentés à la fin de la phase P1 (socle
-technique).
+L'installation et le lancement en local sont décrits dans le
+[README du dépôt rolliste](https://github.com/BielsaG/rolliste#readme).
 
 ## Mentions
 
@@ -108,7 +115,7 @@ technique).
   lui appartiennent.
 - En attendant la réponse de Studio Agate, les données de jeu du dépôt sont **inventées** et
   compatibles avec les mécaniques 5e.
-- Licence du code : à définir.
+- Licence du code : à définir ([ADR 0006](docs/adr/0006-licence-du-code.md), proposée).
 
 ---
 
@@ -117,8 +124,9 @@ technique).
 
 **Rolliste** is a companion app for in-person tabletop role-playing games. Players use their phone
 as a character sheet and dice roller; the game master runs the table from a laptop or tablet and
-always has the final say on every result. Built with Expo, Next.js, NestJS and PostgreSQL, as a
-certification project (RNCP39583, *Expert en développement logiciel*). Currently in the framing
-phase; no application code yet. Unofficial, non-commercial, not affiliated with Studio Agate.
+always has the final say on every result. Built with Expo, React, NestJS, Keycloak and PostgreSQL,
+as a certification project (RNCP39583, *Expert en développement logiciel*). Version 1 is in
+development; the code lives in the [rolliste](https://github.com/BielsaG/rolliste) repository.
+Unofficial, non-commercial, not affiliated with Studio Agate.
 
 </details>
