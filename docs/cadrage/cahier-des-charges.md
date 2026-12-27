@@ -57,7 +57,7 @@ un but en soi. Le périmètre et le planning sont pilotés par la couverture du 
 | Bêta-testeurs | Joueurs réels disponibles | Retours, satisfaction et anomalies réels (BC02.6, BC04) |
 | Production | BC04 exige une application **exploitée** : supervision, anomalies, correctifs, journal des versions | Mise en production avec de vrais utilisateurs **plusieurs mois avant** la soutenance |
 | Dépôt | GitHub **public** | Aucun secret dans le code (scan en CI) ; contenus sous licence maîtrisés (§9) |
-| Mobile | App Android installable en **.apk** (pas de store) ; tests via Expo Go | Choix du front (§7.6) |
+| Mobile | App Android installable en **.apk** (pas de store) ; tests avec un APK de développement ([ADR 0016](../adr/0016-application-joueur-expo.md)) | Choix du front (§7.6) |
 | Réseau | Connexion obligatoire (authentification) | Pas de mode hors ligne en v1 |
 | Droits | **Demande d'autorisation à Studio Agate en cours** | §9 |
 
@@ -247,7 +247,7 @@ MJ (portable ou tablette).
 | Critère | A. Expo seul (APK + web) | B. Expo (joueur) + Next.js (MJ) | C. Next.js seul (PWA empaquetée en APK via Capacitor) |
 | - | - | - | - |
 | Produit un APK | Oui, nativement (EAS) | Oui (côté joueur) | Oui, mais c'est une WebView qui embarque un export statique |
-| Tests avec Expo Go | Oui | Oui (côté joueur) | Non |
+| Tests sur téléphone avec un APK de développement (ADR 0016) | Oui | Oui (côté joueur) | Oui |
 | Push, vibration, secousse pour lancer les dés | Natif (Expo Push, Haptics, capteurs) | Natif côté joueur | Plugins Capacitor et FCM, plus de configuration |
 | Interface MJ dense sur desktop | Moyenne (react-native-web, peu de composants desktop) | **Excellente** | **Excellente** |
 | Accessibilité web (RGAA) | Moyenne (pas de HTML sémantique natif) | Bonne côté MJ | **Bonne** |
@@ -278,7 +278,7 @@ Il suit l'OWASP ASVS niveau 1 (preuve BC02.5).
 
 | Environnement | Solution | Coût |
 | - | - | - |
-| Développement | docker-compose local (PostgreSQL), API Nest, Expo Go | 0 € |
+| Développement | docker-compose local (PostgreSQL), API Nest, APK de développement (téléphone en USB) | 0 € |
 | Production (bêta) | API : **Render** (web service gratuit, image Docker, WebSocket) · BDD : **Neon** (gratuit) · Web MJ : hébergement gratuit (Render static, Vercel Hobby ou Netlify) | 0 € |
 | Jour de la soutenance | API temporairement sur une instance Render payante (pas de mise en veille) | Quelques € |
 | CI/CD | GitHub Actions (illimité, dépôt public) ; EAS Build pour l'APK (~30 builds/mois, ou build local illimité) | 0 € |

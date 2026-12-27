@@ -42,7 +42,7 @@ reste marginal comparé à la fabrication des terminaux.
 | **Studio Agate** (ayant droit de DRAGONS) | Autorisation d'utiliser les contenus du jeu | Forte pour les contenus, nulle pour les mécaniques | Mécaniques issues du SRD 5.1 libre ; données inventées compatibles 5e |
 | **Render** | Hébergement de l'API | Forte | Image Docker portable vers un autre hébergeur |
 | **Neon** | Base PostgreSQL | Forte | PostgreSQL standard : migration par sauvegarde et restauration |
-| **Expo et EAS** | Build de l'APK, tests avec Expo Go | Moyenne | Build local illimité |
+| **Expo et EAS** | Build de l'APK (développement et version finale) | Moyenne | Build local illimité |
 | **Expo Push Service** (via Firebase Cloud Messaging) | Notifications push | Faible (extension hors MVP) | Notifications dans l'application seulement |
 | **GitHub** (dépôt, Actions, Projects) | Code, intégration continue, suivi | Forte | Dépôt Git exportable ; CI à reproduire ailleurs |
 | **Sentry** | Supervision des erreurs | Faible | Journaux de l'hébergeur |

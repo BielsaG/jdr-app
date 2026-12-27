@@ -64,8 +64,18 @@ besoin, avant d'écrire le code. Ce travail n'est pas estimé en points.
   pour que RL-011 appelle directement les adresses versionnées. ADR 0015 acceptée.
 - **Conséquence** : engagement porté de 15 à 16 points.
 
-**En cas de retard** : RL-018 est abandonné en premier ; les cinq tickets engagés forment
-l'objectif et ne sont pas négociables.
+### Arbitrage n°4 — Session longue du joueur (27/12/2026)
+
+- **Contexte** : le joueur doit rester connecté entre deux parties. Une session Keycloak classique
+  est trop courte. La PO a aussi remis en question Expo Go et le framework mobile avant RL-011.
+- **Options** : session classique ; session longue (`offline_access`) ; formulaire dans
+  l'application ; authentification maison.
+- **Décision** (PO) : session longue (ADR 0017) et Expo avec un APK de développement (ADR 0016).
+  RL-018 (2 points, Jonas) passe de « best effort » à l'engagement.
+- **Conséquence** : engagement porté de 16 à 18 points.
+
+**En cas de retard** : RL-018 n'est plus abandonné en premier (arbitrage n°4) ; tous les tickets
+engagés forment l'objectif et ne sont pas négociables.
 
 ## Notes pour la rétrospective
 

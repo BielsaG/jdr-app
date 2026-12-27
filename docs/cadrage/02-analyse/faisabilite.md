@@ -10,7 +10,7 @@ quelques heures par semaine, un budget nul, et une soutenance en août 2028.
 
 | Exigence | Solution retenue | Verdict |
 | - | - | - |
-| Application joueur sur Android, testable vite | Expo : APK et Expo Go ([ADR 0002](../../adr/0002-front-expo-nextjs.md)) | ✅ Technologie éprouvée |
+| Application joueur sur Android, testable vite | Expo : APK de développement, puis APK final ([ADR 0016](../../adr/0016-application-joueur-expo.md)) | ✅ Technologie éprouvée |
 | Interface Meneur dense et accessible | Next.js ([ADR 0002](../../adr/0002-front-expo-nextjs.md)) | ✅ Stack déjà maîtrisée |
 | Temps réel : jet visible chez le Meneur en moins de 500 ms | WebSocket (Socket.IO), accepté par l'offre gratuite de Render | ⚠️ Atteignable **hors démarrage à froid** (~1 min après 15 min d'inactivité) |
 | Calcul automatique de la fiche | Bibliothèque pure `rules-dragons`, testée unitairement | ✅ Logique isolée et testable |
