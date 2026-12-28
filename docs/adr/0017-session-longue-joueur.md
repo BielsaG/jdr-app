@@ -31,6 +31,9 @@
 - La session prend fin après **90 jours sans ouvrir l'application** (durée réglable). Repères : 30 jours
   par défaut chez Auth0, 90 jours chez Microsoft, 6 mois chez Google, aucune limite d'inactivité chez
   Firebase.
+- **Pas de durée maximale** : la session continue tant que le joueur revient. La RFC 9700 ne recommande
+  qu'une expiration par inactivité ; le NIST (SP 800-63B-4) demande un maximum, de 30 jours conseillés
+  au niveau AAL1. Écart accepté : données peu sensibles, jeton à usage unique, stockage sécurisé.
 - **Rotation** : chaque jeton de rafraîchissement ne sert qu'une fois, comme la RFC 9700 le demande
   aux clients publics qui n'ont pas de jeton lié à l'appareil.
 - **Version web** : pas de session longue ; jetons en mémoire seulement, car
@@ -54,6 +57,7 @@
   <https://www.keycloak.org/docs/latest/server_admin/#_offline-access>
 - IETF, RFC 8252 (OAuth pour les applications natives) : <https://www.rfc-editor.org/rfc/rfc8252>
 - IETF, RFC 9700 (bonnes pratiques de sécurité OAuth 2.0) : <https://www.rfc-editor.org/rfc/rfc9700>
+- NIST, SP 800-63B-4 (durée des sessions) : <https://pages.nist.gov/800-63-4/sp800-63b.html>
 - Durées de session : [Auth0](https://auth0.com/docs/secure/tokens/refresh-tokens/configure-refresh-token-expiration),
   [Microsoft](https://learn.microsoft.com/en-us/entra/identity-platform/refresh-tokens),
   [Google](https://developers.google.com/identity/protocols/oauth2),
