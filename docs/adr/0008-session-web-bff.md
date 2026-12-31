@@ -30,7 +30,7 @@
 
 **Option B : BFF dans l'API NestJS**, dans le module `identity`.
 
-- Routes `/auth/login` (avec `?inscription` pour ouvrir l'inscription), `/auth/callback` et
+- Routes `/auth/login` (avec `?mode=register` pour ouvrir l'inscription), `/auth/callback` et
   `/auth/logout` (en POST).
 - Jetons gardés côté serveur, dans une table de session du schéma `identity` ; l'API renouvelle
   elle-même le jeton d'accès.
