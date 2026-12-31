@@ -105,6 +105,8 @@ qui est en relecture plutôt que d'ouvrir une nouvelle tâche.
 - [ ] Tests unitaires écrits et au vert ; couverture ≥ 80 % sur `domain/` et `application/`
 - [ ] CI au vert (lint, typecheck, tests, frontières de modules, scans de sécurité)
 - [ ] Critères d'accessibilité vérifiés (RGAA)
+- [ ] Lighthouse : **100 visé dans chaque catégorie**, sur le bon écran ; tout écart est corrigé ou
+  expliqué dans la PR, même si le seuil bloquant est respecté (décision du 31/12/2026)
 - [ ] Swagger à jour si l'API change
 - [ ] Recette par la QA, validée par la PO
 
