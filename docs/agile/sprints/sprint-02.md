@@ -160,8 +160,8 @@ acceptées le 21/12, et les suivantes ont été écrites au fil de l'eau.
 | Avancer par petites étapes, avec relecture | Mettre à jour la matrice RNCP à la fin de chaque ticket (Definition of Done) | Agrandir l'engagement en cours de sprint (de 12 à 18 points) |
 | Ranger le code par fonctionnalité | Affiner les tickets deux sprints à l'avance | |
 
-**Action d'amélioration proposée pour SP-03** : mettre à jour la matrice RNCP à la fin de chaque
-ticket. *À confirmer par la PO.*
+**Action d'amélioration retenue pour SP-03** : mettre à jour la matrice RNCP à la fin de chaque
+ticket.
 
 ### Vélocité calculée
 
@@ -178,5 +178,5 @@ Deux sprints ne suffisent pas pour une mesure fiable : la prévision de SP-03 re
 > *Le MJ crée son compte, se connecte et se déconnecte depuis le site, sur des pages de connexion aux
 > couleurs de Rolliste.*
 
-Tickets pressentis : RL-012, RL-013, RL-015, RL-017, RL-019 et RL-043, soit 17 points. *Objectif et
-engagement à confirmer en planification.*
+Objectif validé par la PO le 31/12/2026. Tickets pressentis : RL-012, RL-013, RL-015, RL-017, RL-019,
+RL-043 et RL-065, soit 20 points. *Engagement à confirmer en planification.*
