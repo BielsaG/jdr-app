@@ -29,7 +29,8 @@ Voir [equipe.md](equipe.md). En résumé :
 
 - **Product Owner** : Gaiane, qui est aussi cheffe de projet ;
 - **Scrum Master** : Gaiane, à temps partiel (cumul expliqué dans [equipe.md](equipe.md) §7) ;
-- **Developers** : Karim (Tech Lead, back et DevOps) et Sarah (front web et mobile, UI).
+- **Developers** : Karim (Tech Lead, back et DevOps), Sarah (front web et mobile, UI) et Gaiane, à
+  temps partiel (front).
 
 Depuis le 15/12/2026, l'équipe de réalisation compte 3 personnes (voir [equipe.md](equipe.md) §9).
 

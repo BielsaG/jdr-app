@@ -133,7 +133,12 @@ connecte et se déconnecte depuis son téléphone.
 **Points à faire valider par la cliente** :
 
 - la forme du pseudo et la limite de changements de pseudo ;
-- les textes des conditions d'utilisation et de la politique de confidentialité (RL-061).
+- les textes des conditions d'utilisation et de la politique de confidentialité (RL-061) ;
+- les règles de la partie, proposées par la PO pour SP-04 :
+  - une partie est inactive, active, terminée ou archivée ; un MJ en a une seule active à la fois ;
+  - le code d'invitation est créé à chaque activation et cesse de marcher quand le statut change ;
+  - les personnages restent inscrits, mais les joueurs saisissent le nouveau code pour revenir ;
+  - 6 places par défaut, avertissement au-dessus de 7, maximum technique de 10.
 
 **Retours de la cliente** : *à compléter par Gaiane, dans le rôle de Marion Leclerc.*
 

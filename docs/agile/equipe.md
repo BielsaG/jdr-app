@@ -21,15 +21,16 @@
 
 | Persona | Rôle | Doubles casquettes | Profil | Lieu | Alloc. | Coût jour. fictif |
 | - | - | - | - | - | - | - |
-| **Gaiane Bielsa** (réelle) | **Product Owner et cheffe de projet** | **Recette** et **animation des rituels** | Vision produit, backlog, relation client, pilotage (planning, budget, staffing, compétences). Maquettes et wireframes réalisés pendant le cadrage. Premier contact des bêta-testeurs (support N1) | Lyon | 100 % | 600 € |
+| **Gaiane Bielsa** (réelle) | **Product Owner et cheffe de projet** | **Développement** (React, Expo, environ 4 points par sprint), **recette** et **animation des rituels** | Vision produit, backlog, relation client, pilotage (planning, budget, staffing, compétences). Maquettes et wireframes réalisés pendant le cadrage. Premier contact des bêta-testeurs (support N1) | Lyon | 100 % | 600 € |
 | **Karim Benali** | Tech Lead / Architecte, Dev Back senior | **DevOps** (CI/CD, Docker, environnements) | NestJS, PostgreSQL, 10 ans d'expérience. Garant de l'architecture et des ADR. En télétravail depuis Montréal | Montréal | 100 % | 650 € |
 | **Sarah Lefèvre** | Dev Front (web et mobile) | **UI et design system**, tests de bout en bout | React et Expo, 5 ans d'expérience, **référente accessibilité**. Malentendante appareillée (RQTH) | Lyon | 100 % | 500 € |
 
 Taille conforme au Scrum Guide (10 personnes au plus). Le support suit le principe « *you build
 it, you run it* » : Gaiane assure le N1, Karim et Sarah assurent le N2 à tour de rôle (BC04.7).
 
-**Capacité théorique d'un sprint** (2 semaines, 10 jours) : deux développeurs, dont Karim à
-environ 70 % sur le code (architecture, revues, DevOps), soit ≈ 17 jours de développement.
+**Capacité théorique d'un sprint** (2 semaines, 10 jours) : Sarah à plein temps, Karim à
+environ 70 % sur le code (architecture, revues, DevOps) et Gaiane à environ 20 %, soit ≈ 19 jours
+de développement.
 **Vélocité** : mesurée à chaque revue de sprint (voir [sprints/](sprints/)).
 
 ## 3. Cartographie des compétences (grille de 1 à 4)
@@ -72,7 +73,7 @@ R = réalise · A = approuve (un seul par ligne) · C = consulté · I = inform�
 | Planning, budget, reporting client | I | A/R | C | – |
 | Choix d'architecture (ADR) | – | C | A/R | C |
 | Design system et écrans | C | A | C | R |
-| Développement d'un ticket | – | C | A/R (back) | R (front) |
+| Développement d'un ticket | – | R (front) | A/R (back) | R (front) |
 | Scénarios BDD et recette | C | A/R | C | C |
 | Mise en production | I | A | R | C |
 | Traitement d'une anomalie en production | I | A/R (N1) | R | R |
@@ -135,9 +136,11 @@ rituels ; comptes rendus dans `docs/agile/`.
   compétences. Les développeurs restent maîtres de la façon de réaliser.
 - **PO et animatrice des rituels.** Le Scrum Guide sépare ces responsabilités ; une équipe de 3 les
   cumule. Parade : Karim ou Sarah anime la rétrospective quand le sujet porte sur le rôle de la PO.
-- **PO et recette.** Un ticket est d'abord vérifié par la personne qui ne l'a pas développé, puis la
-  PO fait la recette.
-- **Doubles casquettes.** Chaque cumul (Gaiane recette et rituels, Karim DevOps, Sarah web et
+- **PO, développeuse et recette.** Personne ne valide son propre ticket : il est d'abord vérifié par
+  une personne qui ne l'a pas développé (Karim ou Sarah pour ceux de Gaiane), puis la PO fait la
+  recette. La part de développement de la PO reste limitée, pour garder du temps au backlog et à la
+  cliente.
+- **Doubles casquettes.** Chaque cumul (Gaiane développement, recette et rituels, Karim DevOps, Sarah web et
   mobile) est un risque de surcharge, suivi dans la vélocité et dans la matrice des risques.
 
 ## 8. Lien entre l'équipe fictive et la réalisation réelle
