@@ -2,7 +2,7 @@
 
 - **Statut** : Acceptée (décision de la PO le 2026-12-27)
 - **Date** : 2026-12-27
-- **Décideurs** : Gaiane (PO), Karim (Tech Lead), Jonas (mobile), Paul (QA, sécurité)
+- **Décideurs** : Gaiane (PO), Karim (Tech Lead), Sarah (front web et mobile)
 - **Issues** : BielsaG/rolliste#11, #16, #18 (RL-011, RL-016, RL-018)
 - **Complète** : [ADR 0012](0012-fournisseur-identite-keycloak.md) (Keycloak)
 

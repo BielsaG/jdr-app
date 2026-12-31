@@ -2,7 +2,7 @@
 
 - **Statut** : Acceptée (décision de la PO le 2026-12-19)
 - **Date** : 2026-12-19
-- **Décideurs** : Gaiane (PO), Karim (Tech Lead), Jonas (mobile), Sarah (front web), Paul (QA)
+- **Décideurs** : Gaiane (PO), Karim (Tech Lead), Sarah (front web et mobile)
 - **Issues** : BielsaG/rolliste#7 (API), #8 (mobile), #9 (site web)
 
 ## Contexte

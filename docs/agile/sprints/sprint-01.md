@@ -6,7 +6,7 @@
 
 ## Planification (15/12/2026)
 
-**Participants** : Gaiane (PO), Karim (Tech Lead), Jonas (en anglais), Sarah, Paul (facilitateur).
+**Participants** : Gaiane (PO), Karim (Tech Lead), Sarah (front web et mobile).
 
 **Objectif de sprint** (revu le 15/12/2026) : *le socle est prêt : les trois applications démarrent
 en local avec leurs services, chaque PR est vérifiée par la CI et chaque fusion sur `main` produit
@@ -23,7 +23,7 @@ une version.*
 | RL-005 | Règles du dépôt GitHub | Karim | 3 |
 | RL-006 | Gestion des versions | Karim | 2 |
 | RL-007 | Squelette de l'API | Karim | 3 |
-| RL-008 | Squelette de l'application joueur | Jonas | 3 |
+| RL-008 | Squelette de l'application joueur | Sarah | 3 |
 | RL-009 | Squelette du site MJ | Sarah | 2 |
 | | **Engagement initial** | | **24** |
 | RL-023 | Analyse de la qualité du code (SonarQube Cloud) — ajouté le 17/12 | Karim | 3 |
@@ -89,16 +89,9 @@ CHANGELOG en français.
 | Continuer | Arrêter | Commencer |
 | - | - | - |
 | **Karim** : CI bloquante et Sonar dès le premier sprint ; ils ont relevé cinq vrais problèmes (actions non figées, fuite d'information par `/health`, couverture mal attribuée, faux secret, adresse en `http`) | **Gaiane** : empiler de l'outillage non demandé (contrôle du titre des PR, modèles d'issue non expliqués) | **Gaiane** : expliquer chaque outil de CI/CD en trois lignes et le faire valider avant de l'ajouter |
-| **Paul** : vérification par la PO de chaque scénario Gherkin sur la vraie application avant le commit | **Karim** : les commentaires qui répètent le code (l'un d'eux a été pris pour un secret par Sonar) | **Karim** : rédiger les ADR au fil de l'eau (cinq en retard : BFF, barrières de qualité, Vitest, Zod, accès aux données) |
-| **Jonas** : préférer l'outil officiel quand le générateur Nx est en retard | **Paul** : mettre des valeurs personnelles dans `.env.example`, le modèle partagé | **Jonas** : tester tôt sur un vrai téléphone (réseau, pare-feu) |
+| **Gaiane** : vérification par la PO de chaque scénario Gherkin sur la vraie application avant le commit | **Karim** : les commentaires qui répètent le code (l'un d'eux a été pris pour un secret par Sonar) | **Karim** : rédiger les ADR au fil de l'eau (cinq en retard : BFF, barrières de qualité, Vitest, Zod, accès aux données) |
+| **Sarah** : préférer l'outil officiel quand le générateur Nx est en retard | **Gaiane** : mettre des valeurs personnelles dans `.env.example`, le modèle partagé | **Sarah** : tester tôt sur un vrai téléphone (réseau, pare-feu) |
 | **Tous** : citer les sources officielles de chaque choix | | **Sarah** : contrôler l'accessibilité automatiquement (Lighthouse, RL-024) |
 
 **Action d'amélioration retenue pour le sprint SP-02** : rattraper les ADR en retard avant de
 commencer le code de SP-02.
-
----
-
-*Summary for Jonas (EN): Sprint SP-01 goal "the foundation is ready" is met: 30 points delivered
-(24 committed, plus SonarQube and two bug fixes). Version 0.1.0 released. The API, the Expo player app and the GM web app run
-locally; every PR is blocked until CI and the Sonar quality gate pass. Retrospective action for
-SP-02: write the overdue ADRs before coding. Keep testing on a real phone early.*

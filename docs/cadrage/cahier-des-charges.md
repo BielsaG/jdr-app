@@ -349,15 +349,15 @@ hébergeur.
 - **Méthode** : Scrum, avec des sprints de 2 semaines **simulés** (contenu dimensionné pour
   l'équipe fictive, réalisation en décalé), un Kanban dans GitHub Projects et des tickets estimés
   en points (Fibonacci).
-- **Équipe fictive** : 5 personas depuis le 15/12/2026 (9 pendant le cadrage), équipe autonome
+- **Équipe fictive** : 3 personas depuis le 15/12/2026 (9 pendant le cadrage), équipe autonome
   sans pôle transverse, avec des doubles casquettes. Gaiane y est **Product Owner
   et cheffe de projet**. Composition, compétences, RACI, styles managériaux, aménagements et
-  contexte international (dev à Berlin) : voir [docs/agile/equipe.md](../agile/equipe.md).
+  contexte international (Tech Lead à Montréal) : voir [docs/agile/equipe.md](../agile/equipe.md).
 - **Outil** : GitHub Projects (tableau Kanban « Rolliste — Développement », champ « Sprint » en
   liste, champ « Estimation », graphiques d'avancement), relié au dépôt de code public
   `BielsaG/rolliste`. En phase d'exploitation (P4), passage en **Kanban pur**.
 - **Langues** : code en anglais ; documentation, commentaires, issues, PR et commits en français
-  (préfixe Conventional Commits en anglais) ; rituels oraux avec Jonas en anglais.
+  (préfixe Conventional Commits en anglais) ; rituels en français.
 - **Artefacts de pilotage (BC03)** :
   - planning et ordonnancement ;
   - tableau de bord d'indicateurs (vélocité, burndown, taux d'anomalies) ;

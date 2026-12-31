@@ -2,7 +2,7 @@
 
 - **Statut** : Acceptée (décision de la PO le 2026-12-19)
 - **Date** : 2026-12-19
-- **Décideurs** : Gaiane (PO), Karim (Tech Lead), Paul (QA, sécurité)
+- **Décideurs** : Gaiane (PO), Karim (Tech Lead)
 - **Issues** : BielsaG/rolliste#2 (environnement local), #3 (realm) ; liées : #10 à #19
 - **Remplace** : [ADR 0005](0005-authentification-maison.md) (authentification maison, abandonnée)
 

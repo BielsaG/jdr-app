@@ -28,11 +28,10 @@ flux visible. La méthode évolue avec les phases :
 Voir [equipe.md](equipe.md). En résumé :
 
 - **Product Owner** : Gaiane, qui est aussi cheffe de projet ;
-- **Scrum Master** : Paul (facilitateur à temps partiel, en plus de la QA) ;
-- **Developers** : Karim (Tech Lead et DevOps), Jonas (full-stack et mobile), Sarah (front web et
-  UI) et Paul (QA).
+- **Scrum Master** : Gaiane, à temps partiel (cumul expliqué dans [equipe.md](equipe.md) §7) ;
+- **Developers** : Karim (Tech Lead, back et DevOps) et Sarah (front web et mobile, UI).
 
-Depuis le 15/12/2026, l'équipe de réalisation compte 5 personnes (voir [equipe.md](equipe.md) §9).
+Depuis le 15/12/2026, l'équipe de réalisation compte 3 personnes (voir [equipe.md](equipe.md) §9).
 
 La **cliente** (Marion Leclerc) ne fait pas partie de l'équipe Scrum. Elle participe aux revues de
 sprint et valide les jalons.
@@ -60,10 +59,9 @@ comment Gaiane le pratique réellement, seule, avec environ 8 h par sprint.
 | Daily | 15 min par jour (hybride écrit et oral, voir les aménagements) | Journal de bord : 3 lignes à chaque session de travail (fait, à faire, blocages) | `sprints/sprint-XX.md` § Journal |
 | Affinage du backlog | ≤ 10 % du sprint | 15 min : préparer les issues du sprint suivant jusqu'à la Definition of Ready | Issues mises à jour |
 | Revue de sprint | 2 h max, avec la cliente | 20 min : démonstration ou présentation des livrables à la cliente, avec ses retours | `sprints/sprint-XX.md` § Revue |
-| Rétrospective | 1 h 30 max | 15 min : « Continuer / Arrêter / Commencer » et une action d'amélioration | `sprints/sprint-XX.md` § Rétrospective |
+| Rétrospective | 1 h 30 max | 15 min : ressenti de l'équipe, pratiques à conserver, à améliorer et à supprimer, une action d'amélioration, vélocité calculée et objectif du sprint suivant | `sprints/sprint-XX.md` § Rétrospective |
 
-Les rituels avec Jonas se tiennent en anglais. Les comptes rendus sont en français, avec un résumé
-en anglais.
+Les rituels et les comptes rendus sont en français.
 
 ## 4. Tableau Kanban et flux
 

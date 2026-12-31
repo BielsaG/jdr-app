@@ -2,7 +2,7 @@
 
 - **Statut** : Acceptée (décision de la PO le 2026-12-19)
 - **Date** : 2026-12-19
-- **Décideurs** : Gaiane (PO), Karim (Tech Lead), Jonas (mobile), Sarah (front web)
+- **Décideurs** : Gaiane (PO), Karim (Tech Lead), Sarah (front web et mobile)
 - **Issues** : BielsaG/rolliste#7 (configuration de l'API) ; à venir : #10 (premier corps de requête)
 
 ## Contexte

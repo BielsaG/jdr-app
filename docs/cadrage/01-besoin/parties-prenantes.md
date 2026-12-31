@@ -15,7 +15,7 @@ quelle fréquence.
 | P2 | **Meneurs (MJ)** de l'association | Externe, utilisateurs clés | Utilisent le tableau de bord ; prescripteurs auprès des joueurs | Retours sur les maquettes, tests du parcours Meneur |
 | P3 | **Joueurs** de l'association | Externe, utilisateurs finaux | Utilisent l'application mobile en partie | Tests d'utilisabilité, questionnaire de satisfaction |
 | P4 | **Bêta-testeurs** (MJ et joueurs volontaires) | Externe, utilisateurs | Testent la bêta en conditions réelles (P4) | Remontée d'anomalies, satisfaction après chaque séance |
-| P5 | **Équipe Forge & Pixel** (9 personas pendant le cadrage, 5 en réalisation depuis le 15/12/2026, voir [equipe.md](../../agile/equipe.md)) | Interne | Analyse, conçoit, réalise, teste et exploite | Rituels Scrum, tableau GitHub Projects |
+| P5 | **Équipe Forge & Pixel** (9 personas pendant le cadrage, 3 en réalisation depuis le 15/12/2026, voir [equipe.md](../../agile/equipe.md)) | Interne | Analyse, conçoit, réalise, teste et exploite | Rituels Scrum, tableau GitHub Projects |
 | P6 | **Studio Agate** | Externe, ayant droit de DRAGONS | Autorise ou non l'usage des contenus du jeu | Réponse écrite à la demande d'autorisation |
 | P7 | **École YNOV et jury** | Externe, certificateur | Évaluent les preuves des 34 compétences (RNCP39583) | Dossiers BC02 et BC04, oraux BC01 et BC03 (août 2028) |
 | P8 | **Fournisseurs de services gratuits** (GitHub, Render, Neon, Expo, Sentry) | Externe, fournisseurs | Hébergent le code, l'API, la base, les builds et la supervision | Aucune relation directe : leurs conditions d'offre s'imposent |

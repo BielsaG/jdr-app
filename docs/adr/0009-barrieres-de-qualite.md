@@ -2,7 +2,7 @@
 
 - **Statut** : Acceptée (décision de la PO le 2026-12-19)
 - **Date** : 2026-12-19
-- **Décideurs** : Gaiane (PO), Karim (Tech Lead), Sarah (front web), Paul (QA)
+- **Décideurs** : Gaiane (PO), Karim (Tech Lead), Sarah (front web)
 - **Issues** : BielsaG/rolliste#4 (CI), #23 (SonarQube Cloud), #24 (Lighthouse)
 
 ## Contexte

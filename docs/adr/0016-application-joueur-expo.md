@@ -2,7 +2,7 @@
 
 - **Statut** : Acceptée (décision de la PO le 2026-12-27)
 - **Date** : 2026-12-27
-- **Décideurs** : Gaiane (PO), Karim (Tech Lead), Jonas (mobile)
+- **Décideurs** : Gaiane (PO), Karim (Tech Lead), Sarah (front web et mobile)
 - **Issues** : BielsaG/rolliste#11 (RL-011) ; liée : #8 (RL-008)
 - **Remplace** : [ADR 0002](0002-front-expo-nextjs.md) pour la partie joueur (abandonnée)
 
