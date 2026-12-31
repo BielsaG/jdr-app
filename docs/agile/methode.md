@@ -108,7 +108,7 @@ qui est en relecture plutôt que d'ouvrir une nouvelle tâche.
 - [ ] Lighthouse : **100 visé dans chaque catégorie**, sur le bon écran ; tout écart est corrigé ou
   expliqué dans la PR, même si le seuil bloquant est respecté (décision du 31/12/2026)
 - [ ] Swagger à jour si l'API change
-- [ ] Recette par la QA, validée par la PO
+- [ ] Vérifié par la personne qui n'a pas développé le ticket, puis recette par la PO
 
 ## 5. Estimation
 
