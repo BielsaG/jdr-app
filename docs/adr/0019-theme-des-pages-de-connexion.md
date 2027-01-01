@@ -30,6 +30,11 @@
 
 - **CSS, logo et textes** seulement. Un gabarit n'est remplacé que si un besoin est impossible en CSS, et
   ce choix est alors noté ici.
+- **Un gabarit remplacé : `footer.ftl`.** Keycloak le fournit vide pour cet usage : aucun code de
+  connexion n'est donc copié. Il contient le panneau d'ambiance de la maquette (texte différent pour le
+  MJ et le joueur) et les boutons Google, Steam, Discord, Facebook et X, **inactifs et annoncés
+  « Bientôt disponible »**. Un vrai bouton viendra de Keycloak quand le fournisseur sera configuré.
+  Steam n'utilise pas OpenID Connect : il demandera une extension de Keycloak.
 - **Couleurs** : celles de la maquette, déjà utilisées par l'application joueur et le site MJ. Le thème
   clair ou sombre suit le réglage de l'appareil, comme Keycloak le permet.
 - **Polices** : Cinzel (titres) et Atkinson Hyperlegible (texte), servies par Keycloak lui-même. Aucun
