@@ -34,6 +34,6 @@ SP-02, car RL-067 a été ajouté à l'affinage.
 **Action d'amélioration (rétrospective de SP-02)** : mettre à jour la matrice RNCP à la fin de chaque
 ticket, en commençant par rattraper RL-011, RL-014, RL-018, RL-054, RL-055 et RL-058.
 
-**Point à trancher pendant le sprint** : le seuil de performance de Lighthouse (RL-065). Le ticket
-demande 90, la configuration actuelle est à 80. Décision de la PO après les premiers scores mesurés
-en CI, puis mise à jour de l'ADR 0009.
+**Point tranché le 01/01/2027** : le seuil de performance de Lighthouse (RL-065) reste à 80, et non 90
+comme prévu dans le ticket, car le score varie de 81 à 97 sur le même code. L'objectif reste 100
+([ADR 0009](../../adr/0009-barrieres-de-qualite.md)).

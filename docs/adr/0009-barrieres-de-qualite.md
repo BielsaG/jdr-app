@@ -3,7 +3,7 @@
 - **Statut** : Acceptée (décision de la PO le 2026-12-19)
 - **Date** : 2026-12-19
 - **Décideurs** : Gaiane (PO), Karim (Tech Lead), Sarah (front web)
-- **Issues** : BielsaG/rolliste#4 (CI), #23 (SonarQube Cloud), #24 (Lighthouse)
+- **Issues** : BielsaG/rolliste#4 (CI), #23 (SonarQube Cloud), #24 (Lighthouse), #65 (seuils relevés)
 
 ## Contexte
 
@@ -37,7 +37,7 @@ obligatoires passent (règles du dépôt GitHub) :
 | Build | Nx | Toutes les applications touchées se construisent |
 | Tests | Vitest, Jest (mobile) | Tous les tests passent |
 | Analyse du code | SonarQube Cloud, barrière « Sonar way » | Sur le nouveau code : couverture ≥ 80 %, duplication ≤ 3 %, notes A en fiabilité, sécurité et maintenabilité, points sensibles tous relus |
-| Pages web | Lighthouse CI (site MJ et version web de l'application joueur) | Performance ≥ 80, accessibilité ≥ 90, bonnes pratiques ≥ 90 ; SEO non mesuré (pages derrière une connexion) |
+| Pages web | Lighthouse CI (site MJ et version web de l'application joueur) | Performance ≥ 80 ; accessibilité, bonnes pratiques et SEO = 100 (seuils relevés le 2027-01-01, voir le complément) |
 
 ## Conséquences
 
@@ -63,6 +63,14 @@ obligatoires passent (règles du dépôt GitHub) :
 
   Le serveur Lighthouse CI (historique, comparaison entre versions) sera étudié avec l'ADR
   d'hébergement, car il doit être hébergé.
+- **Seuils Lighthouse relevés** (complément du 2027-01-01, décision de la PO, RL-065) :
+  - accessibilité et bonnes pratiques passent de 90 à 100 ; le SEO, non mesuré jusque-là, est exigé
+    à 100, car l'accueil des deux applications est une page publique ;
+  - la performance reste à 80 : ce score est un temps mesuré, qui varie selon la machine. Sur le même
+    code, la PR n° 68 donne 81, 90 et 97 pour l'application joueur, et 100 pour le site MJ ;
+  - **l'objectif reste 100 dans chaque catégorie** : tout écart est corrigé ou expliqué dans la PR ;
+  - Keycloak est simulé pendant l'audit, et la CI échoue si l'accueil du joueur n'a pas demandé sa
+    configuration : c'est donc le véritable écran qui est audité.
 
 ## Sources
 
