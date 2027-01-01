@@ -1,6 +1,6 @@
 # 0019 — Pages de connexion aux couleurs de Rolliste : thème Keycloak en CSS
 
-- **Statut** : Proposée (2027-01-01)
+- **Statut** : Acceptée (2027-01-01)
 - **Date** : 2027-01-01
 - **Décideurs** : Gaiane (PO), Sarah (front web et mobile), Karim (Tech Lead)
 - **Issue** : BielsaG/rolliste#43 (RL-043) ; complète l'ADR 0012
@@ -24,7 +24,7 @@
 | B. Thème avec nos propres gabarits (FreeMarker) | Liberté totale sur la structure | Gabarits à comparer et à corriger à chaque mise à jour de Keycloak ; un langage de plus ; risque d'oublier un correctif de sécurité |
 | C. Keycloakify (pages en React) | Liberté totale, en React, que l'équipe connaît ; licence MIT, projet actif | Une dépendance et un build de plus pour trois écrans ; les pages à maintenir nous reviennent ; JavaScript nécessaire pour afficher le formulaire |
 
-## Décision proposée
+## Décision
 
 **Option A**, un thème `rolliste` qui étend `keycloak.v2` :
 
@@ -34,6 +34,12 @@
   clair ou sombre suit le réglage de l'appareil, comme Keycloak le permet.
 - **Polices** : Cinzel (titres) et Atkinson Hyperlegible (texte), servies par Keycloak lui-même. Aucun
   appel à Google Fonts : l'adresse IP de l'utilisateur ne part pas chez un tiers (RGPD).
+- **Valeurs regroupées** : la charte graphique va encore évoluer. Toutes les valeurs (couleurs, polices,
+  tailles, espaces, arrondis, logo) sont des variables dans un seul fichier, `tokens.css` ; l'autre
+  feuille, `rolliste.css`, les applique aux composants de Keycloak sans contenir de valeur de la charte.
+- **CSS simple, sans Sass** : les variables CSS changent à l'affichage (thème clair ou sombre) et
+  Keycloak utilise déjà les siennes, que le thème remplace. Celles de Sass disparaissent à la
+  compilation, et Sass ajouterait une étape de build.
 - **Emplacement** : `docker/keycloak-theme/rolliste/login/` dans le dépôt rolliste, monté dans le
   conteneur local. En production, il sera ajouté à l'image de Keycloak.
 - **Activation** : `loginTheme` dans `realm-rolliste.json`.

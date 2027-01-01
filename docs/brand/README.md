@@ -38,23 +38,32 @@ ouvrir dans un navigateur. Sa capture sert de référence visuelle aux prompts F
 
 ### Couleurs
 
+Palette de la **maquette V1**, utilisée par l'application joueur, le site MJ et les pages de connexion.
+Elle remplace celle du 27/11/2026, encore visible dans l'aperçu. La charte va encore évoluer : dans le
+code, ces valeurs sont toujours des variables, jamais écrites dans un composant.
+
 | Rôle | Thème sombre (défaut) | Thème clair |
 | - | - | - |
-| Fond | `#15111A` | `#F6F1E9` |
-| Surface (cartes) | `#221C29` | `#FFFFFF` |
-| Surface surélevée | `#2E2636` | `#EFE8DC` |
-| Bordures | `#3D3347` | `#DDD3C4` |
-| Texte (encre du logo) | `#EDE6F2` | `#1F1A24` |
-| Texte secondaire | `#B8AEC2` | `#5A5163` |
-| Accent d'action (dé du logo) | `#E5534B` | `#B3261E` |
-| Or (niveau, badges, ornements, « modifié par le MJ ») | `#C9A55C` | `#7A5C22` |
-| Réussite | `#6BBF8A` | `#2E7D4F` |
-| Information | `#7FA7E0` | `#2F5FA8` |
+| Fond | `#1A1216` | `#F4ECD8` |
+| Surface (cartes) | `#261B22` | `#FBF6EA` |
+| Surface surélevée | `#32242C` | `#EADFC6` |
+| Bordures | `#45333D` | `#D4C4A0` |
+| Texte | `#F0E6EC` | `#241A26` |
+| Texte secondaire | `#BFAEB8` | `#5B4E5E` |
+| Accent d'action | `#C77DE6` | `#8A2B9E` |
+| Bouton principal : fond | `#43195A` | `#6E2382` |
+| Bouton principal : bordure | `#C9A55C` | `#7E5A1A` |
+| Bouton principal : texte | `#F6EAD0` | `#FBF3E0` |
+| Or (liens, niveau, ornements, « modifié par le MJ ») | `#C9A55C` | `#7E5A1A` |
+| Erreur, danger | `#F07A7A` | `#B0302E` |
+| Réussite, santé | `#8FCB6B` | `#3F6E22` |
+| MJ, avertissement | `#F2A65A` | `#9A4F12` |
+| Dé du logo | `#E5534B` | `#B3261E` |
 
-Logo : lettres en couleur « Texte », dé en couleur « Accent », face du dé en accent à 10 %
-d'opacité (clair) ou 16 % (sombre).
+Logo : lettres en `#EDE6F2` (sombre) ou `#1F1A24` (clair), dé en couleur « Dé du logo », face du dé
+dans la même couleur à 16 % d'opacité (sombre) ou 10 % (clair).
 
-Contrastes vérifiés au niveau AA (WCAG 2.1) pour le texte, l'accent et l'or sur le fond. Une
+Contrastes vérifiés au niveau AA (WCAG 2.1) sur les pages de connexion (axe, 01/01/2027). Une
 information n'est jamais portée par la couleur seule : toujours une icône ou un libellé en plus.
 
 ### Formes et ornements
