@@ -71,3 +71,39 @@ de connexion aux couleurs de Rolliste.
 - la note de performance de l'application varie selon la machine de la CI (RL-073).
 
 **Retours de la cliente** : *à compléter par Gaiane, dans le rôle de Marion Leclerc.*
+
+## Rétrospective (01/01/2027)
+
+**Action de SP-02** (mettre à jour la matrice RNCP à la fin de chaque ticket) : **faite**, le retard est
+rattrapé et la matrice est à jour jusqu'à RL-043.
+
+### Ressenti de l'équipe
+
+| Ressenti | Pourquoi |
+| - | - |
+| 😀 **Satisfaite du sprint** | L'objectif est atteint, tous les points engagés sont terminés et aucun conflit Git n'est à signaler |
+| 😕 **Perdue dans le code** | Beaucoup de modifications en peu de temps, surtout sur la sécurité et Keycloak |
+| 🤔 **Exigeante sur la qualité** | Le résultat doit rester sûr et soigné, mais aussi simple, léger et rapide |
+
+### Pratiques
+
+| Conserver | Améliorer |
+| - | - |
+| Essayer soi-même chaque ticket avant le commit : les défauts de bordure et d'alignement de RL-043 n'étaient visibles qu'à l'œil | Prendre le temps de comprendre le code livré avant de passer au ticket suivant |
+| Décider par une ADR avant de coder (0018 et 0019) | Comparer avec la maquette avant de coder un écran (le thème de RL-043 a été refait) |
+| Mettre à jour la matrice RNCP à chaque ticket | |
+
+**Action d'amélioration proposée pour SP-04** : terminer chaque ticket par une courte explication du
+code, reformulée par la PO avec ses mots. *À confirmer en planification.*
+
+**À surveiller** : la maquette peut encore changer. Les valeurs de la charte restent donc des variables
+([ADR 0019](../../adr/0019-theme-des-pages-de-connexion.md)).
+
+### Vélocité calculée
+
+| Sprint | Points engagés | Points terminés |
+| - | - | - |
+| SP-01 | 24 | 30 |
+| SP-02 | 18 | 23 |
+| SP-03 | 23 | 23 |
+| **Moyenne** | **21,7** | **25,3** |
