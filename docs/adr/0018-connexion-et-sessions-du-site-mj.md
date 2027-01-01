@@ -62,7 +62,7 @@
   car une séance de jeu dure plusieurs heures, avec de longs moments sans clic : déconnecter le MJ en
   pleine partie serait pire que le risque couvert. L'application ne contient ni paiement ni donnée
   sensible, et la session peut être fermée à tout moment côté serveur.
-- **Jetons gardés** : le jeton de renouvellement et le jeton d'identité, utiles à RL-067. Ils sont
+- **Jetons gardés** : le jeton de renouvellement et le jeton d'identité. Ils sont
   chiffrés en **AES-256-GCM** avec le module `crypto` de Node.js et un vecteur d'initialisation tiré au
   hasard à chaque chiffrement. Le jeton d'accès n'est pas gardé : l'API n'en a plus besoin une fois sa
   propre session ouverte.
@@ -83,11 +83,7 @@ laisserait plus de code de sécurité à notre charge.
   session a reçu les jetons de son propre MJ.
 - **Ne jamais mettre les jetons dans les métadonnées de session du paquet** : elles sont recopiées dans
   ses événements de connexion, donc potentiellement dans des journaux.
-- **Effet sur RL-067**, à revoir avant de le commencer :
-  - le renouvellement sert à vérifier que le compte Keycloak est toujours actif, et non plus à
-    obtenir un jeton d'accès ;
-  - NestJS protège des requêtes venues d'un autre site en vérifiant leur origine
-    (`enableCsrfProtection`). Le jeton anti-CSRF prévu par l'ADR 0008 peut devenir inutile.
+- **Déconnexion, vérification du compte et requêtes d'un autre site** : voir le complément ci-dessous.
 - **Clé de chiffrement perdue ou changée** : les jetons gardés deviennent illisibles et les MJ doivent
   se reconnecter. Aucune donnée de jeu n'est perdue.
 - **Limite du chiffrement** : il ne protège pas si un attaquant obtient à la fois la base et la
@@ -100,6 +96,39 @@ laisserait plus de code de sécurité à notre charge.
 - **Savoir si une session est ouverte** (RL-070) : le site appelle `GET /api/v1/auth/session`, qui répond
   200 même à un visiteur. `/me` répondrait 401, une erreur affichée dans la console du navigateur.
 - Les mises à jour du paquet sont à suivre de près, car il est récent (1.1.0 du 2026-12-22 disponible).
+
+## Complément du 2027-01-01 : fin de session et vérification du compte (RL-067)
+
+Décidé par Gaiane (PO), sur proposition de Karim (Tech Lead), après un essai sur un Keycloak jetable.
+
+- **Vérifier le compte toutes les 15 minutes au plus**, quand le MJ utilise le site : l'API renouvelle
+  le jeton gardé. Si Keycloak refuse (compte désactivé, session fermée par un administrateur), la session
+  du site est fermée. Un compte désactivé garde donc l'accès 15 minutes au maximum.
+- **Une seule requête fait la vérification**, les autres passent sans attendre : Keycloak n'accepte chaque
+  jeton de renouvellement qu'une fois.
+- **Keycloak lent ou injoignable** : après 2 secondes, le MJ continue et l'API revérifie plus tard. Une
+  panne ne doit pas interrompre une partie.
+- **Mêmes durées dans Keycloak et sur le site** : 1 jour sans activité, 7 jours au total. Avec les valeurs
+  par défaut de Keycloak (30 minutes et 10 heures), un MJ en pause serait déconnecté. Ce réglage vaut
+  aussi pour la version web de l'application joueur ; le téléphone garde sa session longue.
+- **Déconnexion** : l'API supprime sa session, puis révoque le jeton de renouvellement auprès de Keycloak,
+  ce qui ferme aussi la session Keycloak. Aucun jeton ne passe par le navigateur. La page de déconnexion
+  de Keycloak est écartée : elle demanderait d'envoyer le jeton d'identité dans une adresse, et la
+  documentation déconseille de l'appeler directement depuis l'API.
+- **Requêtes d'un autre site** : `enableCsrfProtection` de NestJS vérifie l'origine de chaque requête de
+  modification et répond 403. Le jeton anti-CSRF prévu par l'ADR 0008 est abandonné.
+
+| Référence | Pratique comparable |
+| - | - |
+| Mozilla, module OpenID Connect pour Django | Utilisateur revérifié toutes les 15 minutes par défaut |
+| Microsoft Entra | Compte réévalué au renouvellement du jeton, toutes les heures par défaut |
+| Apache, `mod_auth_openidc` | Jeton renouvelé à l'arrivée d'une requête, selon son âge ; déconnexion possible en cas de refus |
+| OAuth2 Proxy | Session renouvelée à intervalle réglable |
+| Duende BFF | Jeton de renouvellement révoqué à la déconnexion |
+
+**Limites** : si Keycloak est en panne pendant la déconnexion, la session du site est bien fermée, mais
+celle de Keycloak reste ouverte jusqu'à son expiration. Si l'API s'arrête juste après un renouvellement,
+avant d'avoir enregistré le nouveau jeton, le MJ devra se reconnecter.
 
 ## Sources
 
@@ -118,3 +147,14 @@ laisserait plus de code de sécurité à notre charge.
   <https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html>
 - Keycloak, inscription par `prompt=create` :
   <https://www.keycloak.org/docs/latest/server_admin/index.html>
+- Keycloak, point d'accès de déconnexion et révocation :
+  <https://www.keycloak.org/securing-apps/oidc-layers>
+- NestJS, protection CSRF : <https://docs.nestjs.com/security/csrf>
+- mozilla-django-oidc :
+  <https://github.com/mozilla/mozilla-django-oidc/blob/main/docs/installation.rst>
+- Microsoft Entra, évaluation continue de l'accès :
+  <https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-continuous-access-evaluation>
+- mod_auth_openidc : <https://github.com/OpenIDC/mod_auth_openidc/blob/master/auth_openidc.conf>
+- OAuth2 Proxy, sessions :
+  <https://github.com/oauth2-proxy/oauth2-proxy/blob/master/docs/docs/configuration/sessions.md>
+- Duende BFF, gestion des jetons : <https://docs.duendesoftware.com/bff/fundamentals/tokens/>

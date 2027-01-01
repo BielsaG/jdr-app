@@ -17,7 +17,7 @@ pages de connexion aux couleurs de Rolliste.*
 | RL-013 | Connexion du site MJ par l'API (BFF) | Karim | 5 |
 | RL-012 | Connexion MJ | Sarah | 3 |
 | RL-015 | Inscription MJ | Gaiane | 2 |
-| RL-067 | Déconnexion et renouvellement de la session du site MJ (API) | Karim | 3 |
+| RL-067 | Déconnexion et vérification du compte du MJ (API) | Karim | 3 |
 | RL-017 | Déconnexion MJ | Gaiane | 1 |
 | RL-019 | Session MJ expirée | Gaiane | 1 |
 | RL-043 | Pages de connexion aux couleurs de Rolliste (thème Keycloak) | Sarah | 5 |
