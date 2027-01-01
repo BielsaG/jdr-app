@@ -4,7 +4,7 @@
   simple à mettre en place, à l'image d'applications reconnues)
 - **Date** : 2027-01-01
 - **Décideurs** : Gaiane (PO), Karim (Tech Lead)
-- **Issues** : BielsaG/rolliste#13 (RL-013), #67 (RL-067) ; complète les ADR 0008 et 0014
+- **Issues** : BielsaG/rolliste#13 (RL-013), #12 (RL-012), #70 (RL-070), #67 (RL-067) ; complète les ADR 0008 et 0014
 
 ## Contexte
 
@@ -92,8 +92,13 @@ laisserait plus de code de sécurité à notre charge.
   se reconnecter. Aucune donnée de jeu n'est perdue.
 - **Limite du chiffrement** : il ne protège pas si un attaquant obtient à la fois la base et la
   configuration de l'API.
-- En production, le site et l'API devront être en `https` et sur le même site (même domaine parent)
-  pour que le cookie soit envoyé.
+- **Même adresse pour le site et l'API** (complément du 2027-01-01, RL-012) : le navigateur n'appelle
+  que l'adresse du site, et les appels `/api` sont transmis à l'API. Aucune autorisation entre sites
+  (CORS) n'est à ouvrir, et le cookie est toujours envoyé. En local, Vite s'en charge. En production,
+  le serveur web devra faire de même, en `https`, et `API_URL` vaudra l'adresse du site : à prévoir
+  dans l'ADR sur l'hébergement.
+- **Savoir si une session est ouverte** (RL-070) : le site appelle `GET /api/v1/auth/session`, qui répond
+  200 même à un visiteur. `/me` répondrait 401, une erreur affichée dans la console du navigateur.
 - Les mises à jour du paquet sont à suivre de près, car il est récent (1.1.0 du 2026-12-22 disponible).
 
 ## Sources
