@@ -29,6 +29,7 @@ abandonnées ; de nouvelles ADR les remplaceront. Voir
 | [0016](0016-application-joueur-expo.md) | Application joueur : Expo, avec un APK de développement | **Acceptée** | 2026-12-27 |
 | [0017](0017-session-longue-joueur.md) | Session du joueur : session longue Keycloak | **Acceptée** | 2026-12-27 |
 | [0018](0018-connexion-et-sessions-du-site-mj.md) | Connexion et sessions du site MJ : `@nestjs/authentication`, jetons chiffrés | **Acceptée** | 2027-01-01 |
+| [0019](0019-theme-des-pages-de-connexion.md) | Pages de connexion aux couleurs de Rolliste : thème Keycloak en CSS | Proposée | 2027-01-01 |
 
 ## Modèle
 
