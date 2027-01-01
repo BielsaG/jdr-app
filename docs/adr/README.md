@@ -28,6 +28,7 @@ abandonnées ; de nouvelles ADR les remplaceront. Voir
 | [0015](0015-versionnement-api.md) | Versionnement de l'API : préfixe `/api/v1` | **Acceptée** | 2026-12-22 |
 | [0016](0016-application-joueur-expo.md) | Application joueur : Expo, avec un APK de développement | **Acceptée** | 2026-12-27 |
 | [0017](0017-session-longue-joueur.md) | Session du joueur : session longue Keycloak | **Acceptée** | 2026-12-27 |
+| [0018](0018-connexion-et-sessions-du-site-mj.md) | Connexion et sessions du site MJ : `@nestjs/authentication`, jetons chiffrés | **Proposée** | 2027-01-01 |
 
 ## Modèle
 
