@@ -1,6 +1,7 @@
 # 0018 — Connexion et sessions du site MJ : @nestjs/authentication, jetons chiffrés
 
-- **Statut** : Proposée
+- **Statut** : Acceptée (2027-01-01, selon le critère fixé par la PO : la pratique la plus sûre qui reste
+  simple à mettre en place, à l'image d'applications reconnues)
 - **Date** : 2027-01-01
 - **Décideurs** : Gaiane (PO), Karim (Tech Lead)
 - **Issues** : BielsaG/rolliste#13 (RL-013), #67 (RL-067) ; complète les ADR 0008 et 0014
@@ -15,6 +16,16 @@
 - L'API utilise déjà `@nestjs/authentication` pour vérifier les jetons du mobile (ADR 0014). Ce paquet
   sait aussi gérer la connexion OpenID Connect et les sessions par cookie, ce que l'ADR 0014 avait
   noté sans en avoir besoin.
+
+## Pratiques de référence
+
+| Référence | Pratique | Notre choix |
+| - | - | - |
+| IETF, RFC 10017 | Jetons gardés côté serveur, client confidentiel, cookie `Secure`, `HttpOnly`, `SameSite=Strict`, préfixe `__Host-Http-`, protection CSRF obligatoire | Suivi en entier |
+| GitHub | Cookies de session `__Host-` et `SameSite`, valables 2 semaines | Même protection, durée plus courte |
+| GitLab | Fin de session après 7 jours sans activité, par défaut | Plus strict : 1 jour sans activité |
+| NIST SP 800-63B (connexion par mot de passe seul) | Nouvelle connexion au moins tous les 30 jours | Plus strict : 7 jours |
+| OWASP | Numéro de session aléatoire (64 bits au moins), dont on garde une empreinte ; 15 à 30 minutes sans activité et 4 à 8 heures au total, selon le risque | Numéro et empreinte suivis ; durées plus longues, justifiées plus bas |
 
 ## Options envisagées
 
@@ -42,9 +53,15 @@
   l'application joueur.
 - **Retour non demandé** : le `state` est lié au navigateur par un cookie temporaire. Un retour qui ne
   correspond pas est refusé, et aucune session n'est créée.
-- **Cookie de session** : `__Host-sid`, avec `HttpOnly`, `Secure` et `SameSite=Lax`. Il contient un
-  numéro tiré au hasard ; la base n'en garde que l'**empreinte SHA-256**.
-- **Durée** (valeurs par défaut du paquet) : 7 jours au maximum, ou 1 jour sans activité.
+- **Cookie de session** : `__Host-Http-sid`, avec `HttpOnly`, `Secure` et **`SameSite=Strict`** (plus
+  sévère que le `Lax` prévu par l'ADR 0008). Il contient un numéro tiré au hasard ; la base n'en garde
+  que l'**empreinte SHA-256**. Seul le cookie temporaire de connexion reste en `Lax`, car il doit
+  survivre au retour depuis Keycloak.
+- **Requêtes venues d'un autre site** : refusées dès RL-013 pour tout ce qui modifie des données.
+- **Durée** : 7 jours au maximum, ou 1 jour sans activité. C'est plus long que les valeurs de l'OWASP,
+  car une séance de jeu dure plusieurs heures, avec de longs moments sans clic : déconnecter le MJ en
+  pleine partie serait pire que le risque couvert. L'application ne contient ni paiement ni donnée
+  sensible, et la session peut être fermée à tout moment côté serveur.
 - **Jetons gardés** : le jeton de renouvellement et le jeton d'identité, utiles à RL-067. Ils sont
   chiffrés en **AES-256-GCM** avec le module `crypto` de Node.js et un vecteur d'initialisation tiré au
   hasard à chaque chiffrement. Le jeton d'accès n'est pas gardé : l'API n'en a plus besoin une fois sa
@@ -78,6 +95,9 @@ laisserait plus de code de sécurité à notre charge.
 
 ## Sources
 
+- GitHub, liste des cookies : <https://docs.github.com/en/site-policy/privacy-policies/github-cookies>
+- GitLab, durée des sessions : <https://docs.gitlab.com/user/profile/>
+- NIST SP 800-63B, révision 4 : <https://pages.nist.gov/800-63-4/sp800-63b.html>
 - NestJS, authentification (OpenID Connect, sessions) :
   <https://docs.nestjs.com/security/authentication>
 - Dépôt de `@nestjs/authentication` : <https://github.com/nestjs/authentication>
