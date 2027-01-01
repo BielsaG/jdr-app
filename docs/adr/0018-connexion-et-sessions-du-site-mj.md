@@ -62,8 +62,8 @@
   car une séance de jeu dure plusieurs heures, avec de longs moments sans clic : déconnecter le MJ en
   pleine partie serait pire que le risque couvert. L'application ne contient ni paiement ni donnée
   sensible, et la session peut être fermée à tout moment côté serveur.
-- **Jetons gardés** : le jeton de renouvellement et le jeton d'identité. Ils sont
-  chiffrés en **AES-256-GCM** avec le module `crypto` de Node.js et un vecteur d'initialisation tiré au
+- **Jeton gardé** : le jeton de renouvellement (le jeton d'identité ne l'est plus, voir le complément). Il est
+  chiffré en **AES-256-GCM** avec le module `crypto` de Node.js et un vecteur d'initialisation tiré au
   hasard à chaque chiffrement. Le jeton d'accès n'est pas gardé : l'API n'en a plus besoin une fois sa
   propre session ouverte.
 - **Secrets** : le secret du client `rolliste-web` et la clé de chiffrement viennent de la
@@ -107,7 +107,11 @@ Décidé par Gaiane (PO), sur proposition de Karim (Tech Lead), après un essai 
 - **Une seule requête fait la vérification**, les autres passent sans attendre : Keycloak n'accepte chaque
   jeton de renouvellement qu'une fois.
 - **Keycloak lent ou injoignable** : après 2 secondes, le MJ continue et l'API revérifie plus tard. Une
-  panne ne doit pas interrompre une partie.
+  panne ne doit pas interrompre une partie. L'appel se termine en arrière-plan (10 secondes au plus), pour
+  ne pas perdre le nouveau jeton.
+- **Coût mesuré** (essai local du 2027-01-01, valeurs médianes) : 61 ms pour une requête avec
+  vérification, contre 10 ms sans.
+- **Le jeton d'identité n'est plus gardé** : il ne sert qu'à la connexion.
 - **Mêmes durées dans Keycloak et sur le site** : 1 jour sans activité, 7 jours au total. Avec les valeurs
   par défaut de Keycloak (30 minutes et 10 heures), un MJ en pause serait déconnecté. Ce réglage vaut
   aussi pour la version web de l'application joueur ; le téléphone garde sa session longue.
