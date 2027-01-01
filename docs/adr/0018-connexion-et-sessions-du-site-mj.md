@@ -77,9 +77,12 @@ laisserait plus de code de sécurité à notre charge.
 - **Coût** : aucun en argent.
 - Le domaine du module `identity` reste sans dépendance à NestJS : la table de sessions et le
   chiffrement sont des adaptateurs d'infrastructure.
-- **Point à vérifier en premier** : le paquet remet les jetons de Keycloak avant de créer la session.
-  Le code devra les relier à la bonne session. Si c'est impossible proprement, l'option B prend le
-  relais pour la connexion.
+- **Lien entre jetons et session** (essai du 2027-01-01, réussi) : le paquet remet les jetons de
+  Keycloak avant de créer la session. Un contexte propre à chaque connexion (`AsyncLocalStorage` de
+  Node.js) les transmet, déjà chiffrés, à la table de sessions. Sur 20 connexions simultanées, chaque
+  session a reçu les jetons de son propre MJ.
+- **Ne jamais mettre les jetons dans les métadonnées de session du paquet** : elles sont recopiées dans
+  ses événements de connexion, donc potentiellement dans des journaux.
 - **Effet sur RL-067**, à revoir avant de le commencer :
   - le renouvellement sert à vérifier que le compte Keycloak est toujours actif, et non plus à
     obtenir un jeton d'accès ;
