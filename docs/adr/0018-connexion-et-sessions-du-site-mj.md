@@ -79,7 +79,7 @@ laisserait plus de code de sécurité à notre charge.
   chiffrement sont des adaptateurs d'infrastructure.
 - **Lien entre jetons et session** (essai du 2027-01-01, réussi) : le paquet remet les jetons de
   Keycloak avant de créer la session. Un contexte propre à chaque connexion (`AsyncLocalStorage` de
-  Node.js) les transmet, déjà chiffrés, à la table de sessions. Sur 20 connexions simultanées, chaque
+  Node.js) les transmet à la table de sessions, qui les chiffre avant de les enregistrer. Sur 20 connexions simultanées, chaque
   session a reçu les jetons de son propre MJ.
 - **Ne jamais mettre les jetons dans les métadonnées de session du paquet** : elles sont recopiées dans
   ses événements de connexion, donc potentiellement dans des journaux.
