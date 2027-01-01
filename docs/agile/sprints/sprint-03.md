@@ -37,3 +37,37 @@ ticket, en commençant par rattraper RL-011, RL-014, RL-018, RL-054, RL-055 et R
 **Point tranché le 01/01/2027** : le seuil de performance de Lighthouse (RL-065) reste à 80, et non 90
 comme prévu dans le ticket, car le score varie de 81 à 97 sur le même code. L'objectif reste 100
 ([ADR 0009](../../adr/0009-barrieres-de-qualite.md)).
+
+## Revue (01/01/2027)
+
+**Objectif atteint** : le MJ crée son compte, se connecte et se déconnecte depuis le site, sur des pages
+de connexion aux couleurs de Rolliste.
+
+**Démonstration** (sur un ordinateur et un téléphone Android) :
+
+1. création d'un compte depuis le site, puis arrivée sur « Mes parties » ;
+2. mauvais mot de passe : message neutre et champ signalé en rouge ;
+3. déconnexion, puis nouvelle connexion ;
+4. session expirée : message, puis reconnexion ;
+5. mêmes pages depuis l'application joueur, en thème clair et en thème sombre.
+
+**Indicateurs** :
+
+| Indicateur | Valeur |
+| - | - |
+| Points terminés / engagés | 23 / 23 |
+| Vélocité moyenne (SP-01 : 30, SP-02 : 23, SP-03 : 23) | 25,3 points |
+| Tâche ajoutée, non chiffrée | 1 (RL-070) |
+| Anomalie corrigée | 1 (RL-065) |
+| ADR acceptées | 2 (0018 et 0019) |
+| Lighthouse, dernière PR | site : 100 partout ; application joueur : 98 en performance, 100 ailleurs |
+
+**Limites connues** :
+
+- les boutons Google, Steam, Discord, Facebook et X sont inactifs et annoncés « Bientôt disponible » ;
+- « Mot de passe oublié » et « Rester connecté » n'existent pas encore ;
+- l'acceptation des conditions d'utilisation attend les textes de la cliente (RL-061) ;
+- l'accueil du site et celui de l'application n'ont pas encore le style des pages de connexion ;
+- la note de performance de l'application varie selon la machine de la CI (RL-073).
+
+**Retours de la cliente** : *à compléter par Gaiane, dans le rôle de Marion Leclerc.*
